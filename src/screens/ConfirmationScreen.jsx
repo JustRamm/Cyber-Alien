@@ -5,13 +5,13 @@ export default function ConfirmationScreen() {
   const { navigate } = useRouter();
 
   const [submission, setSubmission] = useState({
-    name: 'Sarah Jenkins',
-    email: 'sarah.jenkins@studio.io',
-    company: 'Studio IO',
-    capabilities: ['Web Design & WebGL', 'Brand Identity & Systems', 'Headless Next.js'],
-    budget: '$25,000 - $50,000 USD (Series A / Scaling)',
-    targetWindow: 'Thursday, Apr 02, 2026 • 10:00 AM - 11:30 AM PST',
-    scope: 'Looking to architect a modular WebGL interactive product showcase and headless CMS ahead of our Q3 product keynote.',
+    name: 'Partner Inquiry',
+    email: 'hello@cyberaliens.in',
+    company: 'Your Organization',
+    capabilities: ['Business Process Automation', 'Automated Content Management', 'Web Design'],
+    budget: '₹25k - ₹75k',
+    targetWindow: 'Discovery Call • Next Available Slot',
+    scope: 'Exploring business process automation, automated content systems, and custom web/platform development.',
     id: 'CA-9481'
   });
 
@@ -228,7 +228,7 @@ export default function ConfirmationScreen() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'clamp(120px, 25%, 160px) 1fr',
+                gridTemplateColumns: 'clamp(96px, 28%, 160px) 1fr',
                 padding: '16px 20px',
                 borderBottom: '1px solid rgba(17, 17, 17, 0.06)',
                 alignItems: 'center'
@@ -449,7 +449,7 @@ export default function ConfirmationScreen() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
               gap: '20px'
             }}
           >
@@ -764,7 +764,7 @@ export default function ConfirmationScreen() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
               gap: '20px'
             }}
           >

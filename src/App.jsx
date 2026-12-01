@@ -12,10 +12,16 @@ import CaseStudyScreen from './screens/CaseStudyScreen';
 import ImpactScreen from './screens/ImpactScreen';
 import ProposalScreen from './screens/ProposalScreen';
 import ConfirmationScreen from './screens/ConfirmationScreen';
+import JournalScreen from './screens/JournalScreen';
 import NotFoundScreen from './screens/NotFoundScreen';
 
 function ScreenRenderer() {
   const { currentPath } = useRouter();
+
+  if (currentPath.startsWith('/insights/')) {
+    const slug = currentPath.replace('/insights/', '');
+    return <JournalScreen slug={slug} />;
+  }
 
   switch (currentPath) {
     case '/':

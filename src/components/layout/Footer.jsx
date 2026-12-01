@@ -44,12 +44,12 @@ export default function Footer() {
               />
             </div>
             <p className="font-body-md" style={{ color: 'var(--on-primary-container)', maxWidth: '380px', marginBottom: 'var(--space-lg)' }}>
-              High-performance design and technology studio constructing transformative digital systems, experimental brand worlds, and cinematic interfaces.
+              Design, automation, and software studio building business process automations, founder growth systems, and high-performing web &amp; app platforms.
             </p>
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)' }}>
               <span className="beacon-dot animate-ping-radar" style={{ width: '8px', height: '8px' }}></span>
               <span className="font-label-caps" style={{ color: 'var(--on-primary-container)', letterSpacing: '0.08em' }}>
-                Available for Q3/Q4 Studio Partnerships
+                Available for Studio Partnerships
               </span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '14px' }}>
@@ -109,7 +109,7 @@ export default function Footer() {
               Transmission Dispatch
             </span>
             <p className="font-body-sm" style={{ color: 'var(--on-primary-container)', marginBottom: 'var(--space-md)' }}>
-              Bi-weekly telemetry on creative precision, software craftsmanship, and spatial interaction design.
+              Practical dispatches on business process automation, automated content pipelines, founder branding, and conversion-focused web craft.
             </p>
             {subscribed ? (
               <div style={{ padding: '0.75rem 1rem', background: 'rgba(255,255,255,0.08)', borderRadius: 'var(--rounded-md)', color: 'var(--accent-coral)' }}>
@@ -144,7 +144,7 @@ export default function Footer() {
                 <button
                   type="submit"
                   className="btn btn-secondary btn-sm"
-                  style={{ borderRadius: 'var(--rounded-full)', height: '36px', padding: '0 18px', shrink: 0 }}
+                  style={{ borderRadius: 'var(--rounded-full)', height: '36px', padding: '0 18px', flexShrink: 0 }}
                 >
                   Subscribe
                 </button>

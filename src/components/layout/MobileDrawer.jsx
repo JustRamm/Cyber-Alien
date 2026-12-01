@@ -26,7 +26,7 @@ export default function MobileDrawer() {
   if (!mobileDrawerOpen) return null;
 
   const links = [
-    { num: '01', label: 'Services', path: '/', anchor: 'services', hint: 'Web, Brand, Video' },
+    { num: '01', label: 'Services', path: '/', anchor: 'services', hint: 'Automation, Content, Web & Apps' },
     { num: '02', label: 'Work', path: '/work', anchor: null, hint: 'Selected Artifacts' },
     { num: '03', label: 'Impact', path: '/impact', anchor: null, hint: 'Mind Empowered Alliance' },
     { num: '04', label: 'Process', path: '/', anchor: 'process', hint: 'Direct Execution' },

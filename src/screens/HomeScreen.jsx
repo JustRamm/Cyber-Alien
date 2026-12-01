@@ -1,10 +1,26 @@
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useRouter } from '../router/RouterContext';
 import TiltCard from '../components/common/TiltCard';
+import { insightPosts } from '../data/insights';
 
 export default function HomeScreen() {
   const { navigate } = useRouter();
+  const [heroZoomOpen, setHeroZoomOpen] = useState(false);
+
+  useEffect(() => {
+    if (!heroZoomOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setHeroZoomOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [heroZoomOpen]);
 
   // Mobile Services Horizontal Carousel State
   const [activeServiceSlide, setActiveServiceSlide] = useState(0);
@@ -64,27 +80,47 @@ export default function HomeScreen() {
   const timelineSteps = [
     {
       num: '01',
-      title: 'Brand Identity',
-      desc: 'Memorable brand identities that set the tone for your online presence, build trust, and tell your unique story.',
-      prompt: 'Drafting brand guidelines, typography system, and vector logo assets...'
+      title: 'Business Process Automation',
+      desc: 'We audit operational bottlenecks and engineer custom workflow automations, API integrations, and intelligent pipelines that run reliably at scale.',
+      tag: 'PRIMARY // PROCESS AUTOMATION',
+      status: 'PIPELINE: ACTIVE',
+      cardTitle: 'Workflow & API Pipeline Engine',
+      summary: 'Mapping repetitive manual tasks into automated triggers, CRM & tool syncs, and resilient webhook orchestration.',
+      deliverables: ['Custom Workflows', 'API Integrations', 'Zero Manual Handoffs'],
+      prompt: 'Deploying automated triggers, webhook pipelines, and operational sync...'
     },
     {
       num: '02',
-      title: 'Web Design',
-      desc: 'Modern, conversion-focused websites that turn your traffic into customers and become your primary sales tool.',
-      prompt: 'Assembling responsive page layouts, mobile navigation, and user journeys...'
+      title: 'Automated Content & Founder Social',
+      desc: 'Smart content management pipelines paired with founder-led social media positioning to build authority without daily manual overhead.',
+      tag: 'PRIMARY // CONTENT & FOUNDERS',
+      status: 'PUBLISHING: AUTO',
+      cardTitle: 'Founder Voice & Content Engine',
+      summary: 'Structuring automated content calendars, multi-channel scheduling, and executive thought leadership for founders.',
+      deliverables: ['Automated Content', 'Founder Branding', 'Multi-Channel Sync'],
+      prompt: 'Scheduling founder narratives, content queues, and automated distribution...'
     },
     {
       num: '03',
-      title: 'Custom & WordPress Development',
-      desc: 'Fast, secure, SEO-friendly WordPress builds and custom platforms engineered to meet your exact business needs.',
-      prompt: 'Developing approved designs into clean, fast, and SEO-optimized code...'
+      title: 'Web, App & Platform Development',
+      desc: 'Conversion-focused web design, intuitive app UX/UI, fast SEO-ready WordPress sites, and scalable full-stack platforms built for growth.',
+      tag: 'SECONDARY // DESIGN & PLATFORMS',
+      status: 'BUILD: PRODUCTION',
+      cardTitle: 'Web, App & Platform Architecture',
+      summary: 'Designing responsive web & app interfaces and engineering fast WordPress builds or custom full-stack platforms.',
+      deliverables: ['Web & App Design', 'WordPress Builds', 'Custom Platforms'],
+      prompt: 'Shipping conversion-ready web UI, WordPress builds, and platform APIs...'
     },
     {
       num: '04',
-      title: 'Marketing, Games & Video',
-      desc: 'High-engagement social media creatives, on-camera anchor videos, and interactive educational mini-games.',
-      prompt: 'Finalizing social media campaign creatives, video masters, and interactive game modules...'
+      title: 'Digital Marketing & Visual Design',
+      desc: 'Full-spectrum social media management and dedicated graphic design—posters, campaign visuals, and creatives that turn attention into traction.',
+      tag: 'SECONDARY // DIGITAL MARKETING',
+      status: 'CAMPAIGNS: LIVE',
+      cardTitle: 'Brand Creatives & Growth Ops',
+      summary: 'Producing scroll-stopping graphic design assets, social media campaigns, and consistent brand storytelling across channels.',
+      deliverables: ['Social Management', 'Graphic Design', 'Campaign Creatives'],
+      prompt: 'Publishing campaign visuals, graphic assets, and social growth sprints...'
     }
   ];
 
@@ -146,6 +182,16 @@ export default function HomeScreen() {
         <TiltCard
           className="card-monolith hero-monolith-card zoomable-image"
           data-cursor="zoom"
+          role="button"
+          tabIndex={0}
+          aria-label="Expand studio showcase image"
+          onClick={() => setHeroZoomOpen(true)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setHeroZoomOpen(true);
+            }
+          }}
           maxTilt={3.5}
           scale={1.008}
           isDark={true}
@@ -157,7 +203,8 @@ export default function HomeScreen() {
             aspectRatio: '21/9',
             minHeight: '400px',
             position: 'relative',
-            overflow: 'hidden'
+            overflow: 'hidden',
+            cursor: 'zoom-in'
           }}
         >
           <img
@@ -201,32 +248,42 @@ export default function HomeScreen() {
           </span>
           <h2 className="font-headline-lg reveal-headline">Our solutions that elevate your brand</h2>
           <p className="font-body-md reveal-fade" style={{ maxWidth: '640px', margin: 'var(--space-sm) auto 0' }}>
-            We offer high quality design and development services tailored to your needs.
+            Primary automation and founder growth systems paired with full-stack web, app, platform, and marketing execution.
           </p>
         </div>
 
-        {/* 6-Card Mosaic Grid (Horizontal Swipeable Carousel on Mobile) */}
+        {/* 8-Card Mosaic Grid: 3 Primary + 5 Secondary (Horizontal Swipeable Carousel on Mobile) */}
         <div
           ref={servicesTrackRef}
           onScroll={handleServicesScroll}
           className="services-mosaic-grid grid-12 reveal-stagger"
         >
-          {/* 1. Web Design Card (7 cols on desktop, slide 1 on mobile) */}
+          {/* 1. PRIMARY: Business Process Automation Development (7 cols on desktop, slide 1 on mobile) */}
           <div className="services-card-item col-span-12 reveal-card" style={{ gridColumn: 'span 7' }}>
             <TiltCard
               className="card-cream"
+              role="button"
+              tabIndex={0}
+              data-cursor="explore"
+              onClick={() => navigate('/proposal')}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  navigate('/proposal');
+                }
+              }}
               maxTilt={4.5}
-              style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
+              style={{ height: '100%', display: 'flex', flexDirection: 'column', cursor: 'pointer' }}
             >
               <div className="services-card-img-wrap" style={{ aspectRatio: '16/10', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
                 <img
-                  alt="Web Design"
-                  src="/images/services-web.jpg"
+                  alt="Business Process Automation Development"
+                  src="/images/solution-automation.jpg"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
                 <div className="badge-pill-dark" style={{ position: 'absolute', top: '1rem', left: '1rem' }}>
                   <span className="beacon-dot animate-pulse-soft"></span>
-                  <span className="font-label-caps">Web Design</span>
+                  <span className="font-label-caps">Primary // Process Automation</span>
                 </div>
                 {/* 100% Performance Pill */}
                 <div
@@ -248,8 +305,8 @@ export default function HomeScreen() {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span className="material-symbols-outlined" style={{ color: 'var(--accent-coral)', fontSize: '20px' }}>language</span>
-                    <span className="font-label-caps" style={{ color: 'var(--primary)', fontWeight: 'bold' }}>CONVERSION-FOCUSED WEB ARCHITECTURE</span>
+                    <span className="material-symbols-outlined" style={{ color: 'var(--accent-coral)', fontSize: '20px' }}>hub</span>
+                    <span className="font-label-caps" style={{ color: 'var(--primary)', fontWeight: 'bold' }}>WORKFLOW &amp; API AUTOMATION PIPELINES</span>
                   </div>
                   <div className="performance-pill-bar" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     <div style={{ width: '90px', height: '8px', background: 'var(--surface-container-high)', borderRadius: '9999px', overflow: 'hidden' }}>
@@ -259,19 +316,19 @@ export default function HomeScreen() {
                   </div>
                 </div>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto' }}>
-                <div>
-                  <h3 className="font-headline-sm">Your website will become your best sales tool</h3>
-                  <p className="font-body-sm" style={{ marginTop: '4px' }}>We design modern, conversion-focused websites that guide visitors into taking action.</p>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginTop: 'auto' }}>
+                <div style={{ minWidth: 0 }}>
+                  <h3 className="font-headline-sm">Business Process Automation Development</h3>
+                  <p className="font-body-sm" style={{ marginTop: '4px' }}>We build custom workflow automations, API integrations, and intelligent pipelines that eliminate manual bottlenecks and scale operations.</p>
                 </div>
                 <span className="material-symbols-outlined" style={{ color: 'var(--accent-coral)' }}>arrow_forward</span>
               </div>
             </TiltCard>
           </div>
 
-          {/* 2 & 3. Column (WordPress & Branding) */}
+          {/* 2 & 3. PRIMARY Column (Automated Content Management & Social Media for Founders) */}
           <div className="services-cards-subgroup col-span-12 reveal-card" style={{ gridColumn: 'span 5', display: 'flex', flexDirection: 'column', gap: 'var(--space-lg)' }}>
-            {/* 2. WordPress CMS */}
+            {/* 2. PRIMARY: Automated Content Management */}
             <div className="services-card-item services-subcard">
               <TiltCard
                 className="card-cream"
@@ -280,32 +337,32 @@ export default function HomeScreen() {
               >
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-md)' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                      <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--accent-coral-dim)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-coral)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                      <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--accent-coral-dim)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-coral)', flexShrink: 0 }}>
                         <span className="material-symbols-outlined">sync</span>
                       </div>
-                      <div>
-                        <h4 className="font-headline-sm" style={{ fontSize: '18px' }}>WordPress Development</h4>
-                        <p className="font-label-caps">Modern &amp; Professional Website</p>
+                      <div style={{ minWidth: 0 }}>
+                        <h4 className="font-headline-sm" style={{ fontSize: '18px' }}>Automated Content Management</h4>
+                        <p className="font-label-caps">Primary • Smart Content Pipelines</p>
                       </div>
                     </div>
                     <span className="beacon-dot animate-ping-radar"></span>
                   </div>
                   <div style={{ background: 'var(--surface)', padding: '12px 16px', borderRadius: 'var(--rounded-DEFAULT)', marginBottom: 'var(--space-sm)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-                      <span className="font-label-caps">Fast, Secure &amp; SEO-Optimized</span>
-                      <span className="font-label-caps" style={{ fontWeight: 'bold' }}>100% Ready</span>
+                      <span className="font-label-caps">Multi-Channel Publishing &amp; Sync</span>
+                      <span className="font-label-caps" style={{ fontWeight: 'bold' }}>100% Automated</span>
                     </div>
                     <div style={{ width: '100%', height: '6px', background: 'var(--surface-container-high)', borderRadius: '9999px', overflow: 'hidden' }}>
                       <div style={{ width: '100%', height: '100%', background: 'var(--accent-coral)' }}></div>
                     </div>
                   </div>
                 </div>
-                <p className="font-body-sm" style={{ marginTop: 'auto' }}>We turn your approved designs into a fast, secure, SEO-friendly WordPress website that is effortless to update.</p>
+                <p className="font-body-sm" style={{ marginTop: 'auto' }}>Streamline content scheduling, asset organization, and multi-platform distribution with automated publishing workflows built for consistency.</p>
               </TiltCard>
             </div>
 
-            {/* 3. Brand Monolith Card */}
+            {/* 3. PRIMARY: Social Media Management for Founders */}
             <div className="services-card-item services-subcard">
               <TiltCard
                 className="card-monolith"
@@ -315,90 +372,117 @@ export default function HomeScreen() {
               >
                 <div className="services-card-img-wrap" style={{ aspectRatio: '16/9', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
                   <img
-                    alt="Branding and Identity"
-                    src="/images/services-brand.jpg"
+                    alt="Social Media Management for Founders"
+                    src="/images/solution-founder-social.jpg"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                   <div className="badge-pill-dark" style={{ position: 'absolute', top: '10px', left: '10px' }}>
-                    <span className="font-label-caps">Branding</span>
+                    <span className="beacon-dot"></span>
+                    <span className="font-label-caps">Primary // Founder Social</span>
+                  </div>
+                  <div className="badge-pill-dark" style={{ position: 'absolute', bottom: '10px', right: '10px' }}>
+                    <span className="font-label-caps">EXECUTIVE VOICE</span>
                   </div>
                 </div>
                 <div style={{ marginTop: 'auto' }}>
-                  <h3 className="font-headline-sm" style={{ color: 'var(--text-inverse)' }}>Bring your brand story to life in your website</h3>
+                  <h3 className="font-headline-sm" style={{ color: 'var(--text-inverse)' }}>Social Media Management for Founders</h3>
                   <p className="font-body-sm" style={{ color: 'var(--on-primary-container)', marginTop: '4px' }}>
-                    We create brand identities that make your business memorable and set the tone for your online presence.
+                    Turn founder expertise into authority with strategic positioning, executive content creation, and consistent audience growth.
                   </p>
                 </div>
               </TiltCard>
             </div>
           </div>
 
-          {/* 4. Graphic Design Card */}
+          {/* 4. SECONDARY: Web Design (4 cols) */}
           <div className="services-card-item col-span-12 reveal-card" style={{ gridColumn: 'span 4' }}>
             <TiltCard
               className="card-cream"
               maxTilt={5.5}
               style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
             >
-              <div className="services-card-img-wrap" style={{ aspectRatio: '1/1', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
+              <div className="services-card-img-wrap" style={{ aspectRatio: '16/10', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
                 <img
-                  alt="Graphic Design"
-                  src="/images/services-packaging.jpg"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-                <div className="badge-dispatch" style={{ position: 'absolute', top: '10px', left: '10px', background: 'rgba(250,249,245,0.9)' }}>
-                  <span className="font-label-caps">Graphic Design</span>
-                </div>
-              </div>
-              <div style={{ marginTop: 'auto' }}>
-                <h3 className="font-headline-sm">Your dedicated graphic design support team</h3>
-                <p className="font-body-sm" style={{ marginTop: '4px' }}>Posters, flyers, banners, social media graphics — we create everything you need, whenever you need it.</p>
-              </div>
-            </TiltCard>
-          </div>
-
-          {/* 5. Anchor Video Production Card */}
-          <div className="services-card-item col-span-12 reveal-card" style={{ gridColumn: 'span 4' }}>
-            <TiltCard
-              className="card-cream"
-              maxTilt={5.5}
-              style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
-            >
-              <div className="services-card-img-wrap" style={{ aspectRatio: '1/1', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
-                <img
-                  alt="Anchor Video Production"
-                  src="/images/services-video.jpg"
+                  alt="Web Design"
+                  src="/images/services-web.jpg"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
                 <div className="badge-pill-dark" style={{ position: 'absolute', top: '10px', left: '10px' }}>
-                  <span className="beacon-dot"></span>
-                  <span className="font-label-caps">Anchor Video Production</span>
-                </div>
-                <div className="badge-pill-dark" style={{ position: 'absolute', bottom: '10px', right: '10px' }}>
-                  <span className="font-label-caps">STUDIO HD // ON-CAMERA</span>
+                  <span className="font-label-caps">Secondary // Web Design</span>
                 </div>
               </div>
               <div style={{ marginTop: 'auto' }}>
-                <h3 className="font-headline-sm">Create powerful, on-camera anchor videos</h3>
-                <p className="font-body-sm" style={{ marginTop: '4px' }}>From scripting to editing, we handle everything to deliver clean, engaging videos optimized for social media and ads.</p>
+                <h3 className="font-headline-sm">Web Design</h3>
+                <p className="font-body-sm" style={{ marginTop: '4px' }}>Modern, conversion-focused website interfaces designed to build trust and turn visitors into customers.</p>
               </div>
             </TiltCard>
           </div>
 
-          {/* 6. Social Media & Interactive Card */}
+          {/* 5. SECONDARY: WordPress Development (4 cols) */}
           <div className="services-card-item col-span-12 reveal-card" style={{ gridColumn: 'span 4' }}>
             <TiltCard
               className="card-cream"
               maxTilt={5.5}
+              style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
+            >
+              <div className="services-card-img-wrap" style={{ aspectRatio: '16/10', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
+                <img
+                  alt="WordPress Development"
+                  src="/images/solution-wordpress.jpg"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+                <div className="badge-pill-dark" style={{ position: 'absolute', top: '10px', left: '10px' }}>
+                  <span className="font-label-caps">Secondary // WordPress</span>
+                </div>
+                <div className="badge-pill-dark" style={{ position: 'absolute', bottom: '10px', right: '10px' }}>
+                  <span className="font-label-caps">FAST • SEO-READY</span>
+                </div>
+              </div>
+              <div style={{ marginTop: 'auto' }}>
+                <h3 className="font-headline-sm">WordPress Development</h3>
+                <p className="font-body-sm" style={{ marginTop: '4px' }}>Fast, secure, SEO-friendly WordPress websites engineered from approved designs so your team can update effortlessly.</p>
+              </div>
+            </TiltCard>
+          </div>
+
+          {/* 6. SECONDARY: App Design (4 cols) */}
+          <div className="services-card-item col-span-12 reveal-card" style={{ gridColumn: 'span 4' }}>
+            <TiltCard
+              className="card-cream"
+              maxTilt={5.5}
+              style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
+            >
+              <div className="services-card-img-wrap" style={{ aspectRatio: '16/10', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
+                <img
+                  alt="App Design"
+                  src="/images/solution-app-design.jpg"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+                <div className="badge-dispatch" style={{ position: 'absolute', top: '10px', left: '10px', background: 'rgba(250,249,245,0.92)' }}>
+                  <span className="font-label-caps">Secondary // App Design</span>
+                </div>
+              </div>
+              <div style={{ marginTop: 'auto' }}>
+                <h3 className="font-headline-sm">App Design</h3>
+                <p className="font-body-sm" style={{ marginTop: '4px' }}>Intuitive mobile and web application UX/UI crafted around effortless user journeys, clarity, and tactile polish.</p>
+              </div>
+            </TiltCard>
+          </div>
+
+          {/* 7. SECONDARY: Platform Development (6 cols) */}
+          <div className="services-card-item col-span-12 reveal-card" style={{ gridColumn: 'span 6' }}>
+            <TiltCard
+              className="card-cream"
+              maxTilt={5}
               style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: 'var(--surface-container-high)' }}
             >
               <div>
                 <div className="badge-dispatch" style={{ background: 'var(--surface)', marginBottom: 'var(--space-md)' }}>
-                  <span className="material-symbols-outlined" style={{ color: 'var(--accent-coral)', fontSize: '18px' }}>campaign</span>
-                  <span className="font-label-caps">Social Media &amp; Interactive</span>
+                  <span className="material-symbols-outlined" style={{ color: 'var(--accent-coral)', fontSize: '18px' }}>layers</span>
+                  <span className="font-label-caps">Secondary // Platform Development</span>
                 </div>
-                <h3 className="font-headline-sm">Social media marketing that grows your business</h3>
-                <p className="font-body-sm" style={{ marginTop: '4px' }}>We manage your social media content and ads to help you reach more people and drive business growth, plus custom web applications and interactive games.</p>
+                <h3 className="font-headline-sm">Platform Development</h3>
+                <p className="font-body-sm" style={{ marginTop: '4px' }}>Scalable custom web platforms, interactive portals, and full-stack software engineered for high reliability and real-world impact.</p>
               </div>
 
               {/* Verified Partnership Callout */}
@@ -434,6 +518,34 @@ export default function HomeScreen() {
               </div>
             </TiltCard>
           </div>
+
+          {/* 8. SECONDARY: Digital Marketing (6 cols) */}
+          <div className="services-card-item col-span-12 reveal-card" style={{ gridColumn: 'span 6' }}>
+            <TiltCard
+              className="card-cream"
+              maxTilt={5}
+              style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
+            >
+              <div className="services-card-img-wrap" style={{ aspectRatio: '16/9', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
+                <img
+                  alt="Digital Marketing"
+                  src="/images/solution-digital-marketing.jpg"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+                <div className="badge-dispatch" style={{ position: 'absolute', top: '10px', left: '10px', background: 'rgba(250,249,245,0.92)' }}>
+                  <span className="material-symbols-outlined" style={{ color: 'var(--accent-coral)', fontSize: '16px' }}>campaign</span>
+                  <span className="font-label-caps">Secondary // Digital Marketing</span>
+                </div>
+                <div className="badge-pill-dark" style={{ position: 'absolute', bottom: '10px', right: '10px' }}>
+                  <span className="font-label-caps">SOCIAL MEDIA • GRAPHIC DESIGN</span>
+                </div>
+              </div>
+              <div style={{ marginTop: 'auto' }}>
+                <h3 className="font-headline-sm">Digital Marketing</h3>
+                <p className="font-body-sm" style={{ marginTop: '4px' }}>Full-spectrum social media management and dedicated graphic design — posters, banners, campaign visuals, and content built to grow your reach.</p>
+              </div>
+            </TiltCard>
+          </div>
         </div>
 
         {/* Mobile Swipe Pagination & Dot Tracker */}
@@ -441,11 +553,11 @@ export default function HomeScreen() {
           <div className="services-mobile-swipe-hint">
             <span className="material-symbols-outlined animate-pulse-soft" style={{ fontSize: '16px', color: 'var(--accent-coral)' }}>swipe</span>
             <span className="font-label-caps" style={{ fontSize: '11px', letterSpacing: '0.12em', color: 'var(--text-secondary)' }}>
-              Swipe to explore ({activeServiceSlide + 1} of 6)
+              Swipe to explore ({activeServiceSlide + 1} of 8)
             </span>
           </div>
           <div className="services-mobile-dots">
-            {[0, 1, 2, 3, 4, 5].map((idx) => (
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((idx) => (
               <button
                 key={idx}
                 type="button"
@@ -467,7 +579,7 @@ export default function HomeScreen() {
               System Methodology
             </span>
             <h2 className="font-headline-lg reveal-headline" style={{ marginTop: '8px', marginBottom: 'var(--space-xl)' }}>
-              Design that converts.<br />Code that scales.
+              Automation that scales.<br />Design that converts.
             </h2>
 
             <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 'var(--space-xl)' }}>
@@ -546,10 +658,10 @@ export default function HomeScreen() {
               style={{
                 backgroundColor: 'rgba(226, 227, 223, 0.5)',
                 borderRadius: 'var(--rounded-xl)',
-                padding: 'var(--space-xl)',
+                padding: 'clamp(1rem, 3vw, 2.5rem)',
                 position: 'relative',
                 overflow: 'hidden',
-                aspectRatio: '4/3',
+                minHeight: '420px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center'
@@ -569,28 +681,59 @@ export default function HomeScreen() {
               ></div>
 
               <div
+                key={timelineSteps[activeStep].num}
+                className="view-transition-in"
                 style={{
                   width: '100%',
-                  maxWidth: '440px',
+                  maxWidth: '460px',
                   backgroundColor: 'var(--surface-container-lowest)',
                   borderRadius: 'var(--rounded-lg)',
-                  padding: 'var(--space-lg)',
+                  padding: 'clamp(0.75rem, 3vw, 1.5rem)',
                   boxShadow: 'var(--shadow-card)',
                   position: 'relative',
                   zIndex: 2
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '12px', marginBottom: '16px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '12px', marginBottom: '14px', flexWrap: 'wrap' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span className="beacon-dot"></span>
-                    <span className="font-label-caps" style={{ fontWeight: 'bold' }}>Studio Terminal Direct</span>
+                    <span className="beacon-dot animate-pulse-soft"></span>
+                    <span className="font-label-caps" style={{ fontWeight: 'bold' }}>
+                      {timelineSteps[activeStep].num} // {timelineSteps[activeStep].tag}
+                    </span>
                   </div>
-                  <span className="font-label-caps" style={{ color: 'var(--outline)' }}>SYNC: 100%</span>
+                  <span className="font-label-caps" style={{ color: 'var(--accent-coral)', fontWeight: 700 }}>
+                    {timelineSteps[activeStep].status}
+                  </span>
                 </div>
-                <p className="font-body-sm" style={{ color: 'var(--on-surface-variant)', marginBottom: '16px' }}>
-                  "Initiating sprint. Brand tokens, 3D asset pipeline, and responsive architecture models assembled and ready for review."
+
+                <h4 className="font-headline-sm" style={{ fontSize: '19px', marginBottom: '6px', color: 'var(--primary)' }}>
+                  {timelineSteps[activeStep].cardTitle}
+                </h4>
+
+                <p className="font-body-sm" style={{ color: 'var(--on-surface-variant)', marginBottom: '14px', lineHeight: 1.55 }}>
+                  {timelineSteps[activeStep].summary}
                 </p>
-                <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '16px' }}>
+                  {timelineSteps[activeStep].deliverables.map((item) => (
+                    <span
+                      key={item}
+                      className="font-label-caps"
+                      style={{
+                        fontSize: '10px',
+                        padding: '4px 10px',
+                        borderRadius: '9999px',
+                        backgroundColor: 'var(--surface-container-low)',
+                        border: '1px solid var(--border-subtle)',
+                        color: 'var(--primary)'
+                      }}
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+
+                <div style={{ position: 'relative', display: 'flex', alignItems: 'center', marginBottom: '12px' }}>
                   <input
                     type="text"
                     readOnly
@@ -606,7 +749,9 @@ export default function HomeScreen() {
                     }}
                   />
                   <button
-                    aria-label="Dispatch"
+                    type="button"
+                    aria-label="Next methodology step"
+                    onClick={() => setActiveStep((prev) => (prev + 1) % timelineSteps.length)}
                     style={{
                       position: 'absolute',
                       right: '6px',
@@ -623,6 +768,35 @@ export default function HomeScreen() {
                   >
                     <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>arrow_forward</span>
                   </button>
+                </div>
+
+                {/* Step Switcher Pills */}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', gap: '6px' }}>
+                    {timelineSteps.map((step, idx) => (
+                      <button
+                        key={step.num}
+                        type="button"
+                        onClick={() => setActiveStep(idx)}
+                        className="font-label-caps"
+                        style={{
+                          fontSize: '10px',
+                          padding: '3px 9px',
+                          borderRadius: '9999px',
+                          cursor: 'pointer',
+                          border: activeStep === idx ? '1px solid var(--accent-coral)' : '1px solid var(--border-subtle)',
+                          backgroundColor: activeStep === idx ? 'var(--accent-coral)' : 'transparent',
+                          color: activeStep === idx ? '#fff' : 'var(--outline)',
+                          transition: 'all var(--transition-fast)'
+                        }}
+                      >
+                        {step.num}
+                      </button>
+                    ))}
+                  </div>
+                  <span className="font-label-caps" style={{ fontSize: '10px', color: 'var(--outline)' }}>
+                    STEP {activeStep + 1} OF {timelineSteps.length}
+                  </span>
                 </div>
               </div>
             </div>
@@ -689,15 +863,27 @@ export default function HomeScreen() {
                   <span className="font-label-caps" style={{ color: 'var(--accent-coral)' }}>Mind Empowered Initiative</span>
                   <span className="material-symbols-outlined" style={{ color: 'var(--accent-coral)' }}>volunteer_activism</span>
                 </div>
-                <div className="font-display-xl" style={{ fontSize: '56px', lineHeight: '60px', color: 'var(--text-inverse)' }}>
-                  100%
+                <div className="font-headline-lg" style={{ fontSize: '34px', lineHeight: '40px', color: 'var(--text-inverse)' }}>
+                  Shared Mission
                 </div>
-                <p className="font-body-sm" style={{ color: 'var(--tertiary-fixed)', marginTop: '4px' }}>
-                  Of partner-built open initiative projects reinvested directly into grassroots youth tech workshops.
+                <p className="font-body-sm" style={{ color: 'var(--tertiary-fixed)', marginTop: '6px' }}>
+                  Commercial studio work generates sustainable revenue to support Mind Empowered’s youth and mental health mission.
                 </p>
               </div>
 
-              <div style={{ background: 'rgba(255, 255, 255, 0.05)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', padding: 'var(--space-md) var(--space-lg)', borderRadius: 'var(--rounded-lg)', border: '1px solid var(--border-glass)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div
+                role="button"
+                tabIndex={0}
+                data-cursor="explore"
+                onClick={() => navigate('/impact')}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    navigate('/impact');
+                  }
+                }}
+                style={{ background: 'rgba(255, 255, 255, 0.05)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', padding: 'var(--space-md) var(--space-lg)', borderRadius: 'var(--rounded-lg)', border: '1px solid var(--border-glass)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer' }}
+              >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                   <span className="material-symbols-outlined" style={{ color: 'var(--accent-coral)', fontSize: '24px' }}>public</span>
                   <div>
@@ -730,7 +916,14 @@ export default function HomeScreen() {
         <div className="grid-12 reveal-stagger">
           {/* 1. Dhriti (7 cols) */}
           <div className="col-span-12 reveal-card" style={{ gridColumn: 'span 7' }}>
-            <div className="card-cream" data-cursor="explore" style={{ height: '100%', cursor: 'pointer' }} onClick={() => navigate('/work')}>
+            <a
+              href="https://dhriti.mind-empowered.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card-cream"
+              data-cursor="explore"
+              style={{ height: '100%', cursor: 'pointer', display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit' }}
+            >
               <div style={{ aspectRatio: '16/10', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
                 <img
                   alt="Dhriti"
@@ -740,20 +933,31 @@ export default function HomeScreen() {
                 <div className="badge-pill-dark" style={{ position: 'absolute', top: '12px', left: '12px' }}>
                   <span className="font-label-caps">Youth Mental Health // Resilience</span>
                 </div>
+                <div className="badge-pill-dark" style={{ position: 'absolute', bottom: '12px', right: '12px' }}>
+                  <span className="font-label-caps">VISIT LIVE</span>
+                  <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>open_in_new</span>
+                </div>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginTop: 'auto' }}>
                 <div>
                   <h3 className="font-headline-sm">Dhriti</h3>
                   <p className="font-body-sm" style={{ marginTop: '4px' }}>Kerala's first community-led youth mental health festival & empowerment platform, dismantling stigma through art, workshops, and human connection.</p>
                 </div>
-                <span className="font-label-caps" style={{ color: 'var(--outline)' }}>2025</span>
+                <span className="font-label-caps" style={{ color: 'var(--outline)', flexShrink: 0 }}>2025</span>
               </div>
-            </div>
+            </a>
           </div>
 
           {/* 2. Roseann Atelier (5 cols) */}
           <div className="col-span-12 reveal-card" style={{ gridColumn: 'span 5' }}>
-            <div className="card-cream" data-cursor="explore" style={{ height: '100%', cursor: 'pointer' }} onClick={() => navigate('/work')}>
+            <a
+              href="https://rose-ann.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card-cream"
+              data-cursor="explore"
+              style={{ height: '100%', cursor: 'pointer', display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit' }}
+            >
               <div style={{ aspectRatio: '16/10', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
                 <img
                   alt="Roseann Atelier"
@@ -763,15 +967,19 @@ export default function HomeScreen() {
                 <div className="badge-pill-dark" style={{ position: 'absolute', top: '12px', left: '12px' }}>
                   <span className="font-label-caps">Haute Joaillerie // Atelier</span>
                 </div>
+                <div className="badge-pill-dark" style={{ position: 'absolute', bottom: '12px', right: '12px' }}>
+                  <span className="font-label-caps">VISIT LIVE</span>
+                  <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>open_in_new</span>
+                </div>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginTop: 'auto' }}>
                 <div>
                   <h3 className="font-headline-sm">Roseann Atelier</h3>
                   <p className="font-body-sm" style={{ marginTop: '4px' }}>Bespoke structural design sanctuary and digital flagship celebrating gothic geometry and architectural jewelry.</p>
                 </div>
-                <span className="font-label-caps" style={{ color: 'var(--outline)' }}>2025</span>
+                <span className="font-label-caps" style={{ color: 'var(--outline)', flexShrink: 0 }}>2025</span>
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </section>
@@ -791,11 +999,11 @@ export default function HomeScreen() {
 
           <div className="reveal-stagger" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--space-md)' }}>
             {[
-              { num: '01', title: 'Kickoff Meeting', desc: 'We initiate the process with a call to understand your business goals, target audience, and outcomes. You join our WhatsApp group, fill out a quick onboarding form and we are ready to start.' },
-              { num: '02', title: 'Discovery Phase & Wireframing', desc: 'We research your brand, competitors, and market. Based on this, we prepare the right strategy — whether it’s for a website, graphics, videos, or marketing.' },
-              { num: '03', title: 'Design', desc: 'Our team creates the initial designs, concepts, wireframes, or scripts depending on the service. You review everything and share your feedback.', active: true },
-              { num: '04', title: 'Build, Produce, or Execute', desc: 'We bring your project to life — developing your website, delivering final designs, producing videos, and managing your social media and ads.' },
-              { num: '05', title: 'Delivery, Launch & Support', desc: 'Once approved, we deliver the final output, launch your website, or activate your campaigns. We provide ongoing support and assistance as needed.' }
+              { num: '01', title: 'Kickoff Meeting', desc: 'We initiate the process with a call to understand your business goals, workflows, and outcomes. You join our WhatsApp group, complete a quick onboarding form, and we get started.' },
+              { num: '02', title: 'Discovery & System Mapping', desc: 'We audit your processes, audience, and market. Based on this, we map the right architecture — whether for automation, content pipelines, web/app design, or platform builds.' },
+              { num: '03', title: 'Architecture & Design', desc: 'Our team drafts the workflow blueprints, UI/UX wireframes, content frameworks, or visual concepts depending on the scope. You review everything and share feedback.', active: true },
+              { num: '04', title: 'Build, Automate & Execute', desc: 'We bring your project to life — engineering automations, launching WordPress or custom platforms, setting up automated content, and running founder & brand marketing.' },
+              { num: '05', title: 'Delivery, Launch & Support', desc: 'Once approved, we deploy your automations, launch your website or platform, and activate ongoing social and growth support as your business scales.' }
             ].map((step) => (
               <div
                 key={step.num}
@@ -888,7 +1096,7 @@ export default function HomeScreen() {
               margin: '0 auto'
             }}
           >
-            Cyber Aliens is deliberately engineered as a lean, senior-only collective. Every architecture decision, brand archetype, and WebGL shader pipeline is authored and executed directly by our three principal partners.
+            Cyber Aliens is deliberately engineered as a lean, senior-only collective. Every automation pipeline, software build, and client growth strategy is led directly by our three core partners.
           </p>
         </div>
 
@@ -904,7 +1112,7 @@ export default function HomeScreen() {
             marginBottom: 'var(--space-2xl)'
           }}
         >
-          {/* MEMBER 1: SAI SURESH */}
+          {/* MEMBER 1: SAI KRISHNA */}
           <div
             className="partner-card-item"
             style={{
@@ -933,7 +1141,7 @@ export default function HomeScreen() {
               {/* Architectural Avatar Frame */}
               <div
                 style={{
-                  height: '220px',
+                  height: '240px',
                   borderRadius: '16px',
                   background: 'radial-gradient(circle at 70% 30%, #1c1d24 0%, #0c0d12 100%)',
                   position: 'relative',
@@ -953,32 +1161,41 @@ export default function HomeScreen() {
 
                 {/* Concentric Vector Geometry */}
                 <svg
-                  width="180"
-                  height="180"
+                  width="190"
+                  height="190"
                   viewBox="0 0 100 100"
-                  style={{ position: 'absolute', opacity: 0.12 }}
+                  style={{ position: 'absolute', opacity: 0.14 }}
                 >
-                  <circle cx="50" cy="50" r="45" fill="none" stroke="#FFFFFF" strokeWidth="0.8" strokeDasharray="3 3"/>
-                  <circle cx="50" cy="50" r="30" fill="none" stroke="#FFFFFF" strokeWidth="0.6"/>
+                  <circle cx="50" cy="50" r="46" fill="none" stroke="#FFFFFF" strokeWidth="0.8" strokeDasharray="3 3"/>
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#FFFFFF" strokeWidth="0.6"/>
                   <line x1="50" y1="0" x2="50" y2="100" stroke="#FFFFFF" strokeWidth="0.5"/>
                   <line x1="0" y1="50" x2="100" y2="50" stroke="#FFFFFF" strokeWidth="0.5"/>
                 </svg>
 
-                {/* Stylized Monogram */}
-                <span
+                {/* Portrait Photo */}
+                <div
                   style={{
-                    fontFamily: 'var(--font-headline)',
-                    fontSize: '64px',
-                    fontWeight: 800,
-                    letterSpacing: '-0.04em',
-                    color: '#FFFFFF',
+                    width: '146px',
+                    height: '146px',
+                    borderRadius: '50%',
+                    overflow: 'hidden',
                     position: 'relative',
                     zIndex: 2,
-                    textShadow: '0 4px 20px rgba(0,0,0,0.5)'
+                    border: '2px solid rgba(255, 255, 255, 0.22)',
+                    boxShadow: '0 14px 34px rgba(0, 0, 0, 0.5)'
                   }}
                 >
-                  SS
-                </span>
+                  <img
+                    alt="Sai Krishna"
+                    src="/team/Sai%20krishna.jpeg"
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: '50% 15%'
+                    }}
+                  />
+                </div>
 
                 {/* Top Corner Badges */}
                 <div
@@ -994,10 +1211,11 @@ export default function HomeScreen() {
                     fontSize: '10px',
                     fontFamily: 'monospace',
                     color: 'var(--accent-coral)',
-                    fontWeight: 700
+                    fontWeight: 700,
+                    zIndex: 3
                   }}
                 >
-                  01 // FOUNDER
+                  01 // BIZ DEV
                 </div>
 
                 <div
@@ -1012,7 +1230,8 @@ export default function HomeScreen() {
                     padding: '3px 10px',
                     fontSize: '10px',
                     fontFamily: 'monospace',
-                    color: 'rgba(255,255,255,0.7)'
+                    color: 'rgba(255,255,255,0.7)',
+                    zIndex: 3
                   }}
                 >
                   INDIA HQ • UTC+5:30
@@ -1031,12 +1250,13 @@ export default function HomeScreen() {
                     padding: '3px 10px',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '6px'
+                    gap: '6px',
+                    zIndex: 3
                   }}
                 >
                   <span style={{ width: '5px', height: '5px', borderRadius: '50%', backgroundColor: 'var(--accent-coral)' }}></span>
                   <span style={{ fontSize: '10px', color: '#FFFFFF', fontWeight: 600, letterSpacing: '0.06em' }}>
-                    CREATIVE TECH & ARCHITECTURE
+                    BUSINESS DEVELOPMENT &amp; GROWTH
                   </span>
                 </div>
               </div>
@@ -1051,7 +1271,7 @@ export default function HomeScreen() {
                   margin: '0 0 4px 0'
                 }}
               >
-                Sai Suresh
+                Sai Krishna
               </h3>
               <p
                 className="font-label-caps"
@@ -1063,7 +1283,7 @@ export default function HomeScreen() {
                   marginBottom: '12px'
                 }}
               >
-                FOUNDING LEAD // SYSTEMS & CREATIVE ARCHITECT
+                PARTNER // BUSINESS DEVELOPMENT
               </p>
 
               {/* Bio */}
@@ -1075,12 +1295,12 @@ export default function HomeScreen() {
                   marginBottom: '18px'
                 }}
               >
-                Founder of Cyber Aliens. Directs creative technology, full-stack systems engineering, and conversion-focused web architecture for fast-growing global brands and high-impact social initiatives.
+                Leads business development, strategic partnerships, and client growth at Cyber Aliens—connecting founders and brands with tailored process automation, content systems, and digital solutions.
               </p>
 
               {/* Stack Chips */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '20px' }}>
-                {['Full-Stack Web', 'Next.js & WebGL', 'Brand Systems', 'Conversion Ops'].map((s, idx) => (
+                {['Business Growth', 'Client Strategy', 'Partnerships', 'Founder Outreach'].map((s, idx) => (
                   <span
                     key={idx}
                     style={{
@@ -1110,9 +1330,13 @@ export default function HomeScreen() {
                 fontSize: '12px'
               }}
             >
-              <span style={{ color: 'var(--text-secondary)', fontFamily: 'monospace' }}>LEAD SPRINT: ACTIVE</span>
+              <span style={{ color: 'var(--text-secondary)', fontFamily: 'monospace' }}>BUSINESS DEVELOPMENT</span>
               <a
                 href="#proposal"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/proposal');
+                }}
                 style={{
                   color: 'var(--text-primary)',
                   textDecoration: 'none',
@@ -1128,7 +1352,7 @@ export default function HomeScreen() {
             </div>
           </div>
 
-          {/* MEMBER 2: KAI TAKAHASHI */}
+          {/* MEMBER 2: ABIRAM T BIJOY */}
           <div
             className="partner-card-item"
             style={{
@@ -1157,7 +1381,7 @@ export default function HomeScreen() {
               {/* Architectural Avatar Frame */}
               <div
                 style={{
-                  height: '220px',
+                  height: '240px',
                   borderRadius: '16px',
                   background: 'radial-gradient(circle at 30% 70%, #1f1b24 0%, #0c0d12 100%)',
                   position: 'relative',
@@ -1177,31 +1401,41 @@ export default function HomeScreen() {
 
                 {/* Concentric Vector Geometry */}
                 <svg
-                  width="180"
-                  height="180"
+                  width="190"
+                  height="190"
                   viewBox="0 0 100 100"
-                  style={{ position: 'absolute', opacity: 0.12 }}
+                  style={{ position: 'absolute', opacity: 0.14 }}
                 >
                   <polygon points="50,5 95,90 5,90" fill="none" stroke="#FFFFFF" strokeWidth="0.8"/>
-                  <circle cx="50" cy="60" r="25" fill="none" stroke="#FFFFFF" strokeWidth="0.6"/>
-                  <line x1="0" y1="60" x2="100" y2="60" stroke="#FFFFFF" strokeWidth="0.5"/>
+                  <circle cx="50" cy="56" r="34" fill="none" stroke="#FFFFFF" strokeWidth="0.6"/>
+                  <line x1="0" y1="56" x2="100" y2="56" stroke="#FFFFFF" strokeWidth="0.5"/>
                 </svg>
 
-                {/* Stylized Monogram */}
-                <span
+                {/* Portrait Photo */}
+                <div
                   style={{
-                    fontFamily: 'var(--font-headline)',
-                    fontSize: '64px',
-                    fontWeight: 800,
-                    letterSpacing: '-0.04em',
-                    color: '#FFFFFF',
+                    width: '146px',
+                    height: '146px',
+                    borderRadius: '50%',
+                    overflow: 'hidden',
                     position: 'relative',
                     zIndex: 2,
-                    textShadow: '0 4px 20px rgba(0,0,0,0.5)'
+                    border: '2px solid rgba(255, 255, 255, 0.22)',
+                    boxShadow: '0 14px 34px rgba(0, 0, 0, 0.5)',
+                    background: '#2b2c30'
                   }}
                 >
-                  KT
-                </span>
+                  <img
+                    alt="Abiram T Bijoy"
+                    src="/team/Abiram%20T%20Bijoy.png"
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: '50% 14%'
+                    }}
+                  />
+                </div>
 
                 {/* Top Corner Badges */}
                 <div
@@ -1217,10 +1451,11 @@ export default function HomeScreen() {
                     fontSize: '10px',
                     fontFamily: 'monospace',
                     color: 'var(--accent-coral)',
-                    fontWeight: 700
+                    fontWeight: 700,
+                    zIndex: 3
                   }}
                 >
-                  02 // ENG
+                  02 // SOFTWARE
                 </div>
 
                 <div
@@ -1235,10 +1470,11 @@ export default function HomeScreen() {
                     padding: '3px 10px',
                     fontSize: '10px',
                     fontFamily: 'monospace',
-                    color: 'rgba(255,255,255,0.7)'
+                    color: 'rgba(255,255,255,0.7)',
+                    zIndex: 3
                   }}
                 >
-                  TOKYO • UTC+9
+                  INDIA HQ • UTC+5:30
                 </div>
 
                 {/* Bottom Status Pill */}
@@ -1254,12 +1490,13 @@ export default function HomeScreen() {
                     padding: '3px 10px',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '6px'
+                    gap: '6px',
+                    zIndex: 3
                   }}
                 >
                   <span style={{ width: '5px', height: '5px', borderRadius: '50%', backgroundColor: '#10B981' }}></span>
                   <span style={{ fontSize: '10px', color: '#FFFFFF', fontWeight: 600, letterSpacing: '0.06em' }}>
-                    SYSTEMS ARCHITECTURE & WASM
+                    SOFTWARE ARCHITECTURE &amp; AUTOMATION
                   </span>
                 </div>
               </div>
@@ -1274,7 +1511,7 @@ export default function HomeScreen() {
                   margin: '0 0 4px 0'
                 }}
               >
-                Kai Takahashi
+                Abiram T Bijoy
               </h3>
               <p
                 className="font-label-caps"
@@ -1286,7 +1523,7 @@ export default function HomeScreen() {
                   marginBottom: '12px'
                 }}
               >
-                FOUNDING PARTNER // TECHNICAL PRINCIPAL
+                PARTNER // SOFTWARE LEAD
               </p>
 
               {/* Bio */}
@@ -1298,12 +1535,12 @@ export default function HomeScreen() {
                   marginBottom: '18px'
                 }}
               >
-                Specializes in low-latency WebAssembly audio DSP kernels, custom GLSL shader choreography, and high-concurrency headless Next.js platforms built for resilient micro-second responsiveness.
+                Directs software engineering, business process automation pipelines, and full-stack platform development—delivering fast, resilient web systems, apps, and automated workflows.
               </p>
 
               {/* Stack Chips */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '20px' }}>
-                {['Rust / WASM', 'GLSL Shaders', 'Next.js 15', 'Web Audio API'].map((s, idx) => (
+                {['Process Automation', 'Platform Dev', 'Full-Stack Web', 'System Architecture'].map((s, idx) => (
                   <span
                     key={idx}
                     style={{
@@ -1333,9 +1570,13 @@ export default function HomeScreen() {
                 fontSize: '12px'
               }}
             >
-              <span style={{ color: 'var(--text-secondary)', fontFamily: 'monospace' }}>ENGINEERING LEAD</span>
+              <span style={{ color: 'var(--text-secondary)', fontFamily: 'monospace' }}>SOFTWARE LEAD</span>
               <a
                 href="#proposal"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/proposal');
+                }}
                 style={{
                   color: 'var(--text-primary)',
                   textDecoration: 'none',
@@ -1351,7 +1592,7 @@ export default function HomeScreen() {
             </div>
           </div>
 
-          {/* MEMBER 3: ELENA ROSTOVA */}
+          {/* MEMBER 3: ASNA */}
           <div
             className="partner-card-item"
             style={{
@@ -1380,7 +1621,7 @@ export default function HomeScreen() {
               {/* Architectural Avatar Frame */}
               <div
                 style={{
-                  height: '220px',
+                  height: '240px',
                   borderRadius: '16px',
                   background: 'radial-gradient(circle at 60% 70%, #241c1f 0%, #0c0d12 100%)',
                   position: 'relative',
@@ -1400,31 +1641,40 @@ export default function HomeScreen() {
 
                 {/* Concentric Vector Geometry */}
                 <svg
-                  width="180"
-                  height="180"
+                  width="190"
+                  height="190"
                   viewBox="0 0 100 100"
-                  style={{ position: 'absolute', opacity: 0.12 }}
+                  style={{ position: 'absolute', opacity: 0.14 }}
                 >
                   <rect x="15" y="15" width="70" height="70" rx="10" fill="none" stroke="#FFFFFF" strokeWidth="0.8"/>
-                  <circle cx="50" cy="50" r="22" fill="none" stroke="#FFFFFF" strokeWidth="0.6"/>
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="#FFFFFF" strokeWidth="0.6"/>
                   <line x1="15" y1="15" x2="85" y2="85" stroke="#FFFFFF" strokeWidth="0.5"/>
                 </svg>
 
-                {/* Stylized Monogram */}
-                <span
+                {/* Portrait Photo */}
+                <div
                   style={{
-                    fontFamily: 'var(--font-headline)',
-                    fontSize: '64px',
-                    fontWeight: 800,
-                    letterSpacing: '-0.04em',
-                    color: '#FFFFFF',
+                    width: '146px',
+                    height: '146px',
+                    borderRadius: '50%',
+                    overflow: 'hidden',
                     position: 'relative',
                     zIndex: 2,
-                    textShadow: '0 4px 20px rgba(0,0,0,0.5)'
+                    border: '2px solid rgba(255, 255, 255, 0.22)',
+                    boxShadow: '0 14px 34px rgba(0, 0, 0, 0.5)'
                   }}
                 >
-                  ER
-                </span>
+                  <img
+                    alt="Asna"
+                    src="/team/Asna.png"
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center center'
+                    }}
+                  />
+                </div>
 
                 {/* Top Corner Badges */}
                 <div
@@ -1440,10 +1690,11 @@ export default function HomeScreen() {
                     fontSize: '10px',
                     fontFamily: 'monospace',
                     color: 'var(--accent-coral)',
-                    fontWeight: 700
+                    fontWeight: 700,
+                    zIndex: 3
                   }}
                 >
-                  03 // STRAT
+                  03 // BIZ DEV
                 </div>
 
                 <div
@@ -1458,10 +1709,11 @@ export default function HomeScreen() {
                     padding: '3px 10px',
                     fontSize: '10px',
                     fontFamily: 'monospace',
-                    color: 'rgba(255,255,255,0.7)'
+                    color: 'rgba(255,255,255,0.7)',
+                    zIndex: 3
                   }}
                 >
-                  SF • UTC-8
+                  INDIA HQ • UTC+5:30
                 </div>
 
                 {/* Bottom Status Pill */}
@@ -1477,12 +1729,13 @@ export default function HomeScreen() {
                     padding: '3px 10px',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '6px'
+                    gap: '6px',
+                    zIndex: 3
                   }}
                 >
                   <span style={{ width: '5px', height: '5px', borderRadius: '50%', backgroundColor: 'var(--accent-coral)' }}></span>
                   <span style={{ fontSize: '10px', color: '#FFFFFF', fontWeight: 600, letterSpacing: '0.06em' }}>
-                    PRODUCT STRATEGY & IMPACT
+                    BUSINESS DEVELOPMENT &amp; CLIENT OPS
                   </span>
                 </div>
               </div>
@@ -1497,7 +1750,7 @@ export default function HomeScreen() {
                   margin: '0 0 4px 0'
                 }}
               >
-                Elena Rostova
+                Asna
               </h3>
               <p
                 className="font-label-caps"
@@ -1509,7 +1762,7 @@ export default function HomeScreen() {
                   marginBottom: '12px'
                 }}
               >
-                PARTNER // DIGITAL PRODUCT STRATEGY
+                PARTNER // BUSINESS DEVELOPMENT
               </p>
 
               {/* Bio */}
@@ -1521,12 +1774,12 @@ export default function HomeScreen() {
                   marginBottom: '18px'
                 }}
               >
-                Bridges speculative human-computer interaction research with commercial roadmap execution. Spearheads institutional partnerships and youth equity initiatives with Mind Empowered.
+                Spearheads business development, client onboarding, and partnership operations—guiding organizations from initial discovery to sustained growth across automation, content, and brand initiatives.
               </p>
 
               {/* Stack Chips */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '20px' }}>
-                {['HCI Research', 'Product Roadmaps', 'Impact Governance', 'Behavioral Systems'].map((s, idx) => (
+                {['Client Relations', 'Account Growth', 'Discovery Ops', 'Brand Partnerships'].map((s, idx) => (
                   <span
                     key={idx}
                     style={{
@@ -1556,9 +1809,13 @@ export default function HomeScreen() {
                 fontSize: '12px'
               }}
             >
-              <span style={{ color: 'var(--text-secondary)', fontFamily: 'monospace' }}>STRATEGY LEAD</span>
+              <span style={{ color: 'var(--text-secondary)', fontFamily: 'monospace' }}>BUSINESS DEVELOPMENT</span>
               <a
                 href="#proposal"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/proposal');
+                }}
                 style={{
                   color: 'var(--text-primary)',
                   textDecoration: 'none',
@@ -1575,7 +1832,6 @@ export default function HomeScreen() {
           </div>
         </div>
 
-        
         {/* Mobile Partners Swipe Pagination & Dot Tracker */}
         <div className="partners-mobile-pagination">
           <div className="partners-mobile-swipe-hint">
@@ -1701,32 +1957,23 @@ export default function HomeScreen() {
           </div>
         </div>
 
-        <div className="grid-12">
-          {[
-            {
-              cat: 'Conversion Ops // 5 min read',
-              date: 'NOVEMBER 30, 2025 • ARCHITECTURE',
-              title: 'Why Most Business Websites Fail (And How CyberAliens Builds Sites That Convert)',
-              author: 'SAI SURESH',
-              img: '/images/insight-webgl.jpg'
-            },
-            {
-              cat: 'Brand Systems // 4 min read',
-              date: 'MAY 13, 2025 • IDENTITY CRITIQUE',
-              title: 'What Your Website Says About You (Before You Even Say a Word)',
-              author: 'SAI SURESH',
-              img: '/images/insight-hardware.jpg'
-            },
-            {
-              cat: 'Engineering // 6 min read',
-              date: 'APRIL 11, 2025 • TECH PERSPECTIVE',
-              title: 'Why Custom Web Architecture Beats Generic Templates Every Time',
-              author: 'SAI SURESH',
-              img: '/images/insight-impact.jpg'
-            }
-          ].map((post, i) => (
-            <div key={i} className="col-span-12" style={{ gridColumn: 'span 4' }}>
-              <div className="card-cream" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', gap: 'var(--gutter)' }}>
+          {insightPosts.map((post) => (
+            <div key={post.slug} style={{ minWidth: 0 }}>
+              <div
+                role="button"
+                tabIndex={0}
+                data-cursor="explore"
+                onClick={() => navigate(`/insights/${post.slug}`)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    navigate(`/insights/${post.slug}`);
+                  }
+                }}
+                className="card-cream"
+                style={{ height: '100%', display: 'flex', flexDirection: 'column', cursor: 'pointer' }}
+              >
                 <div style={{ aspectRatio: '16/10', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
                   <img src={post.img} alt={post.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   <div className="badge-pill-dark" style={{ position: 'absolute', top: '10px', left: '10px' }}>
@@ -1737,7 +1984,7 @@ export default function HomeScreen() {
                 <h3 className="font-headline-sm" style={{ fontSize: '18px', lineHeight: 1.3, marginBottom: 'var(--space-md)' }}>{post.title}</h3>
                 <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span className="font-label-caps" style={{ fontWeight: 'bold' }}>{post.author}</span>
-                  <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>arrow_forward</span>
+                  <span className="material-symbols-outlined" style={{ fontSize: '18px', color: 'var(--accent-coral)' }}>arrow_forward</span>
                 </div>
               </div>
             </div>
@@ -1790,6 +2037,85 @@ export default function HomeScreen() {
           </div>
         </div>
       </section>
+      {/* HERO MONOLITH LIGHTBOX MODAL */}
+      {heroZoomOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Cyber Aliens Studio Showcase"
+          onClick={() => setHeroZoomOpen(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 99995,
+            background: 'rgba(6, 7, 10, 0.88)',
+            backdropFilter: 'blur(14px)',
+            WebkitBackdropFilter: 'blur(14px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 'var(--space-lg)'
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: 'relative',
+              width: '100%',
+              maxWidth: '1240px',
+              borderRadius: 'var(--rounded-xl)',
+              overflow: 'hidden',
+              border: '1px solid rgba(255, 255, 255, 0.14)',
+              boxShadow: '0 32px 80px rgba(0, 0, 0, 0.65)',
+              backgroundColor: '#0a0b0e'
+            }}
+          >
+            <div
+              style={{
+                position: 'absolute',
+                top: '1rem',
+                left: '1rem',
+                right: '1rem',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                zIndex: 2,
+                pointerEvents: 'none'
+              }}
+            >
+              <div className="badge-pill-dark">
+                <span className="beacon-dot animate-pulse-soft"></span>
+                <span className="font-label-caps">CYBER ALIENS // STUDIO MONOLITH</span>
+              </div>
+              <button
+                type="button"
+                aria-label="Close expanded image"
+                onClick={() => setHeroZoomOpen(false)}
+                style={{
+                  pointerEvents: 'auto',
+                  width: '40px',
+                  height: '40px',
+                  borderRadius: '50%',
+                  background: 'rgba(10, 10, 10, 0.8)',
+                  border: '1px solid rgba(255, 255, 255, 0.18)',
+                  color: '#fff',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer'
+                }}
+              >
+                <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>close</span>
+              </button>
+            </div>
+            <img
+              alt="Hero Monolith Setup Expanded"
+              src="/images/hero-monolith.jpg"
+              style={{ width: '100%', maxHeight: '84vh', objectFit: 'contain', display: 'block' }}
+            />
+          </div>
+        </div>
+      )}
     </main>
   );
 }

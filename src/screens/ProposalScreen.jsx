@@ -4,8 +4,8 @@ import { useRouter } from '../router/RouterContext';
 export default function ProposalScreen() {
   const { navigate } = useRouter();
 
-  const [selectedServices, setSelectedServices] = useState(['Web Design & Architecture']);
-  const [selectedBudget, setSelectedBudget] = useState('$25k - $50k');
+  const [selectedServices, setSelectedServices] = useState(['Business Process Automation']);
+  const [selectedBudget, setSelectedBudget] = useState('₹25k - ₹75k');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const [fileName, setFileName] = useState(null);
@@ -20,19 +20,21 @@ export default function ProposalScreen() {
   const [submitting, setSubmitting] = useState(false);
 
   const services = [
-    'Web Design & Architecture',
-    'Branding & Identity',
-    'Custom Development (Next.js / WebGL)',
-    'Anchor Video & CGI',
-    'Social Media Growth',
-    'Game & Interactive'
+    'Business Process Automation',
+    'Automated Content Management',
+    'Social Media for Founders',
+    'WordPress Development',
+    'Web Design',
+    'App Design',
+    'Platform Development',
+    'Digital Marketing'
   ];
 
   const budgets = [
-    '< $10k',
-    '$10k - $25k',
-    '$25k - $50k',
-    '$50k - $100k+'
+    'Under ₹25k',
+    '₹25k - ₹75k',
+    '₹75k - ₹1.5L',
+    '₹1.5L+'
   ];
 
   function toggleService(s) {
@@ -57,13 +59,13 @@ export default function ProposalScreen() {
     
     // Package submission telemetry for confirmation screen
     const submissionData = {
-      name: formData.name.trim() || 'Sarah Jenkins',
-      email: formData.email.trim() || 'sarah.jenkins@studio.io',
-      company: formData.company.trim() || 'Studio IO',
-      capabilities: selectedServices.length > 0 ? selectedServices : ['Web Design & WebGL', 'Brand Identity & Systems', 'Headless Next.js'],
-      budget: selectedBudget ? `${selectedBudget} (Series A / Scaling)` : '$25,000 - $50,000 USD (Series A / Scaling)',
-      targetWindow: 'Thursday, Apr 02, 2026 • 10:00 AM - 11:30 AM PST',
-      scope: formData.scope.trim() || 'Looking to architect a modular WebGL interactive product showcase and headless CMS ahead of our Q3 product keynote.',
+      name: formData.name.trim() || 'Partner Inquiry',
+      email: formData.email.trim() || 'hello@cyberaliens.in',
+      company: formData.company.trim() || 'Your Organization',
+      capabilities: selectedServices.length > 0 ? selectedServices : ['Business Process Automation', 'Web Design'],
+      budget: selectedBudget || '₹25k - ₹75k',
+      targetWindow: 'Discovery Call • Next Available Slot',
+      scope: formData.scope.trim() || 'Exploring business process automation, automated content systems, and custom web/platform development.',
       id: `CA-${Math.floor(1000 + Math.random() * 9000)}`
     };
 
@@ -92,7 +94,7 @@ export default function ProposalScreen() {
             <div className="badge-pill-dark" style={{ alignSelf: 'flex-start', background: '#0a0a0a' }}>
               <span className="beacon-dot animate-ping-radar"></span>
               <span className="font-label-caps" style={{ color: '#fff', letterSpacing: '0.12em' }}>
-                TRANSMISSION OPEN // STUDIO BOOKING Q1-Q2 2026
+                TRANSMISSION OPEN // ACCEPTING NEW PROJECTS
               </span>
             </div>
 
@@ -171,7 +173,7 @@ export default function ProposalScreen() {
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
                 <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-                  <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'var(--primary)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 'bold', shrink: 0 }}>
+                  <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'var(--primary)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 'bold', flexShrink: 0 }}>
                     01
                   </div>
                   <div>
@@ -181,7 +183,7 @@ export default function ProposalScreen() {
                 </div>
 
                 <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-                  <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'var(--primary)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 'bold', shrink: 0 }}>
+                  <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'var(--primary)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 'bold', flexShrink: 0 }}>
                     02
                   </div>
                   <div>
@@ -191,7 +193,7 @@ export default function ProposalScreen() {
                 </div>
 
                 <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-                  <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'var(--primary)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 'bold', shrink: 0 }}>
+                  <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'var(--primary)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 'bold', flexShrink: 0 }}>
                     03
                   </div>
                   <div>
@@ -214,11 +216,11 @@ export default function ProposalScreen() {
                 border: '1px solid rgba(244, 63, 94, 0.2)'
               }}
             >
-              <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'var(--accent-coral)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', shrink: 0 }}>
+              <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'var(--accent-coral)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>volunteer_activism</span>
               </div>
               <p className="font-body-sm" style={{ fontSize: '13px', color: 'var(--text-primary)', margin: 0 }}>
-                <strong style={{ color: 'var(--accent-coral)' }}>15% of all studio engagement revenues</strong> directly fund our partnership with <strong>Mind Empowered</strong>.
+                Every studio engagement helps generate <strong style={{ color: 'var(--accent-coral)' }}>sustainable revenue</strong> to support our partnership with <strong>Mind Empowered</strong>.
               </p>
             </div>
           </div>
@@ -288,7 +290,7 @@ export default function ProposalScreen() {
                   <span className="font-label-caps" style={{ fontWeight: 'bold' }}>COMPANY OR PROJECT NAME</span>
                   <input
                     type="text"
-                    placeholder="e.g. Obsidian Labs"
+                    placeholder="e.g. Acme Ventures"
                     className="input-pill"
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
@@ -335,7 +337,7 @@ export default function ProposalScreen() {
                       FLEXIBLE ALLOCATION
                     </span>
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '8px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 130px), 1fr))', gap: '8px' }}>
                     {budgets.map((b) => {
                       const isSelected = selectedBudget === b;
                       return (

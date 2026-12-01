@@ -76,9 +76,9 @@ export default function ImpactScreen() {
         {/* 3 Core Impact Metrics */}
         <div className="grid-12" style={{ marginBottom: 'var(--space-3xl)' }}>
           {[
-            { metric: '100%', label: 'Partner Reinvestment', sub: 'Of all joint studio initiatives directed straight to youth hardware grants and educational infrastructure.' },
-            { metric: '1,400+', label: 'Students Mentored', sub: 'Young leaders trained across spatial computing, software engineering, and digital art curricula.' },
-            { metric: '18,000+', label: 'Global Community Reach', sub: 'Adolescent participants engaged across STARLET 5.0 and Dhriti mindfulness platforms worldwide.' }
+            { metric: 'Shared Mission', label: 'Sustainable Revenue Support', sub: 'Commercial studio engagements help generate sustainable revenue to support Mind Empowered NGO’s mission.' },
+            { metric: '1,400+', label: 'Students Mentored', sub: 'Young leaders mentored across technology, creative workshops, and digital empowerment initiatives.' },
+            { metric: '18,000+', label: 'Community Reach', sub: 'Youth and community participants engaged across joint Mind Empowered and Cyber Aliens programs.' }
           ].map((item, idx) => (
             <div key={idx} className="col-span-12" style={{ gridColumn: 'span 4' }}>
               <div className="card-cream" style={{ textAlign: 'center', padding: 'var(--space-xl)', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>

@@ -165,7 +165,35 @@
   .col-span-3  { grid-column: span 3 / span 3; }
 }
 
+@media (max-width: 1023px) {
+  .studio-terminal-frame {
+    aspect-ratio: auto !important;
+    min-height: 400px !important;
+  }
+
+  .services-perf-pill .performance-pill-bar {
+    display: none !important;
+  }
+
+  .journal-layout-grid > * {
+    grid-column: 1 / -1 !important;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .journal-sidebar {
+    position: sticky;
+    top: 6.5rem;
+  }
+}
+
 @media (max-width: 767px) {
+  .grid-12 > * {
+    grid-column: 1 / -1 !important;
+    min-width: 0;
+  }
+
   .font-display-xl {
     font-size: clamp(32px, 8.5vw, 48px) !important;
     line-height: 1.1 !important;
@@ -202,6 +230,11 @@
     aspect-ratio: 16/10 !important;
   }
 
+  .journal-hero-banner {
+    min-height: 200px !important;
+    aspect-ratio: 16/10 !important;
+  }
+
   .performance-pill-bar {
     display: none !important;
   }
@@ -209,6 +242,7 @@
   .studio-terminal-frame {
     aspect-ratio: auto !important;
     min-height: 360px !important;
+    padding: var(--space-md) !important;
   }
 
   .hide-mobile {
@@ -347,6 +381,7 @@
     flex: 0 0 84vw !important;
     max-width: 320px !important;
     min-width: 270px !important;
+    padding: 20px !important;
     scroll-snap-align: center !important;
     scroll-snap-stop: normal !important;
     display: flex !important;
