@@ -8,21 +8,21 @@ export default function ImpactScreen() {
   const pillars = [
     {
       num: '01',
-      title: 'Digital Equity & Spatial Curriculum',
-      summary: 'Democratizing high-end 3D & software literacy for underrepresented young engineers.',
-      detail: 'Through our STARLET 5.0 partnership, we deploy lightweight browser-native WebGL engineering simulators capable of executing on low-spec hardware, ensuring geographic and socioeconomic factors never constrain technical potential.'
+      title: 'Digital Equity & Women in Tech',
+      summary: 'Backing inclusive innovation marathons and hands-on engineering spaces for young women.',
+      detail: 'Through our Starlet 5.0 portal (in collaboration with Adi Shankara Institute of Engineering and Technology), we support an all-women innovation marathon centered on Assistive Technology — mobility solutions, visual/auditory aids, neurodiversity support, and inclusive education.'
     },
     {
       num: '02',
-      title: 'Mind & Cognitive Resilience',
-      summary: 'Tactile, non-punitive digital health tools engineered for adolescent emotional regulation.',
-      detail: 'In collaboration with Mind Empowered clinical practitioners, we build software like Dhriti that replaces punitive screen-time metrics with restorative haptic grounding techniques and zero-knowledge privacy standards.'
+      title: 'Community Mental Health Events',
+      summary: 'Making mental health conversations welcoming, celebratory, and stigma-free.',
+      detail: 'With Mind Empowered, we built the digital home for Dhriti — Kerala’s first community-led mental health festival — bringing activities, practical workshops, speakers, volunteer onboarding, and attendee FAQs into one accessible hub.'
     },
     {
       num: '03',
-      title: 'Living Generational Archives',
-      summary: 'Preserving endangered oral dialects and cultural knowledge via interactive transmedia.',
-      detail: 'Our Words of Wisdom initiative leverages spatial audio engineering and decentralized web archives to preserve oral histories from elders across indigenous communities, making ancestral wisdom immortal and accessible.'
+      title: 'Anti-Stigma Learning & QPR Tools',
+      summary: 'Interactive web modules and serious games built for workshops and classrooms.',
+      detail: 'From Words of Wisdom (empowering terminology journey) to Myth or Fact?, Stickman to the Rescue, Signal Scout, Feeling Fusion, and Little Big Feelings, we craft fast browser-native tools that run on any device without installs.'
     }
   ];
 
@@ -227,22 +227,22 @@ export default function ImpactScreen() {
           <div className="grid-12">
             {[
               {
-                title: 'STARLET 5.0',
-                role: 'Transmedia STEM Curriculum',
-                desc: 'Web-based interactive engineering laboratory designed for young women entering computational research and deep tech.',
-                link: '/work'
+                title: 'Starlet 5.0',
+                role: 'Assistive Tech Hackathon Portal',
+                desc: 'All-women innovation marathon platform built with Adi Shankara Institute of Engineering and Technology, covering tracks, timelines, mentors, and certificates.',
+                link: '/work/starlet'
               },
               {
-                title: 'Dhriti Mindfulness Hub',
-                role: 'Cognitive Resilience Mobile App',
-                desc: 'Tactile, non-punitive emotional grounding suite built for adolescent stress relief and focus conditioning.',
-                link: '/work'
+                title: 'Dhriti',
+                role: 'Mental Health Festival Hub',
+                desc: 'Digital hub for Kerala’s first community-led mental health festival (Pallathuraman Memorial Park), featuring workshops, speakers, gallery, FAQs, and volunteer flows.',
+                link: '/work/dhriti'
               },
               {
                 title: 'Words of Wisdom',
-                role: 'Indigenous Oral Archive',
-                desc: 'Interactive sound repository capturing multi-generational wisdom in endangered indigenous dialects.',
-                link: '/work'
+                role: 'Interactive Anti-Stigma Module',
+                desc: 'Lightweight standalone learning module helping visitors adopt empowering mental health terminology through a guided digital journey.',
+                link: '/work/words-of-wisdom'
               }
             ].map((art, idx) => (
               <div key={idx} className="col-span-12" style={{ gridColumn: 'span 4' }}>

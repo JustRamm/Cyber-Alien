@@ -5,15 +5,15 @@ export const projects = [
     url: 'https://dhriti.mind-empowered.org/',
     repo: null,
     category: ['impact', 'web'],
-    catLabel: 'YOUTH MENTAL HEALTH // RESILIENCE',
+    catLabel: 'YOUTH MENTAL HEALTH // FESTIVAL HUB',
     partner: 'With Mind Empowered',
-    year: '2025',
-    meta: 'COMMUNITY FESTIVAL // HUB',
-    desc: "Kerala's first community-led youth mental health festival and empowerment platform, dismantling stigma through celebration, interactive workshops, and human connection.",
+    year: '2026',
+    meta: 'COMMUNITY FESTIVAL // KERALA',
+    desc: "Kerala's first community-led mental health festival website (February 14, 2026, Pallathuraman Memorial Park), bringing together activities, practical workshops, speakers, volunteer onboarding, and ticket registration.",
     img: '/projects/dhriti/cover.jpg',
     cols: 'span 7',
     dark: false,
-    hasCaseStudy: false
+    hasCaseStudy: true
   },
   {
     id: 'words-of-wisdom',
@@ -21,15 +21,15 @@ export const projects = [
     url: 'https://words-of-wisdom-eight.vercel.app/',
     repo: null,
     category: ['impact', 'web'],
-    catLabel: 'CULTURAL ARCHIVE // ORAL HISTORIES',
+    catLabel: 'INTERACTIVE MODULE // ANTI-STIGMA',
     partner: 'With Mind Empowered',
-    year: '2024',
-    meta: 'INTERACTIVE ARCHIVE',
-    desc: 'An interactive learning module and generational cultural repository preserving oral narratives, empowering terminology, and anti-stigma frameworks.',
+    year: '2025',
+    meta: 'TERMINOLOGY JOURNEY // SPA',
+    desc: 'A standalone interactive learning module created with Mind Empowered to teach empowering mental-health terminology and help dismantle stigma through a guided digital journey.',
     img: '/projects/words-of-wisdom/cover.jpg',
     cols: 'span 5',
     dark: false,
-    hasCaseStudy: false
+    hasCaseStudy: true
   },
   {
     id: 'roseann',
@@ -40,12 +40,12 @@ export const projects = [
     catLabel: 'LUXURY ATELIER // GOTHIC ARCHITECTURAL JEWELRY',
     partner: 'Direct Studio Dispatch',
     year: '2025',
-    meta: 'HAUTE JOAILLERIE // BESPOKE',
-    desc: 'Structural design sanctuary and digital flagship for Irine Rose\'s fine architectural gold and platinum jewelry atelier, celebrating gothic geometry and monumentality.',
+    meta: 'BESPOKE ATELIER // CUSTOMISATION',
+    desc: "Digital flagship for Irine Rose's fine architectural and gothic jewelry atelier, presenting collections, heritage storytelling, editorial journal, and bespoke customisation workflows.",
     img: '/projects/roseann/cover.jpg',
     cols: 'span 6',
     dark: true,
-    hasCaseStudy: false
+    hasCaseStudy: true
   },
   {
     id: 'leela-driving-school',
@@ -57,11 +57,11 @@ export const projects = [
     partner: 'Direct Studio Dispatch',
     year: '2025',
     meta: 'RTO MOCK TEST // BILINGUAL',
-    desc: 'Kerala\'s premier driving academy digital ecosystem featuring bilingual (Malayalam & English) official MVD Learner\'s Licence mock test simulations and fleet booking pipelines.',
+    desc: "Kerala MVD-approved driving academy web platform featuring lesson booking, instructor discovery, quick inquiry, and a bilingual (Malayalam & English) Learner's Licence demo test simulator.",
     img: '/projects/leela-driving-school/cover.jpg',
     cols: 'span 6',
     dark: false,
-    hasCaseStudy: false
+    hasCaseStudy: true
   },
   {
     id: 'starlet',
@@ -69,15 +69,15 @@ export const projects = [
     url: 'https://starlet-phi.vercel.app/',
     repo: null,
     category: ['impact', 'web'],
-    catLabel: 'STUDENT INNOVATION // STEM ACCELERATION',
+    catLabel: 'WOMEN IN TECH // ASSISTIVE TECH HACKATHON',
     partner: 'With Mind Empowered',
     year: '2025',
-    meta: '+340% ENGAGEMENT // HACKATHON',
-    desc: 'High-impact innovation hackathon platform dedicated to empowering students through collaborative problem-solving, rapid technical prototyping, and mentorship.',
+    meta: 'INNOVATION MARATHON // HACKATHON',
+    desc: 'Innovation marathon for women built in collaboration with Adi Shankara Institute of Engineering and Technology, centered on Assistive Technology tracks covering mobility, visual/auditory aids, neurodiversity, and inclusive education.',
     img: '/projects/starlet/cover.jpg',
     cols: 'span 5',
     dark: false,
-    hasCaseStudy: false
+    hasCaseStudy: true
   },
   {
     id: 'mind-empowered',
@@ -85,15 +85,15 @@ export const projects = [
     url: 'https://mind-empowered.org/',
     repo: null,
     category: ['impact', 'web'],
-    catLabel: 'NON-PROFIT // PHILANTHROPY PLATFORM',
+    catLabel: 'NON-PROFIT // YOUTH EMPOWERMENT PLATFORM',
     partner: 'With Mind Empowered',
-    year: '2024',
-    meta: 'OPEN SOURCE // 18K+ YOUTH',
-    desc: 'Flagship non-profit digital home for youth empowerment and mental health awareness in India, distributing free educational webinars, support toolkits, and volunteer networks.',
+    year: '2025',
+    meta: 'NGO FLAGSHIP // WEB PORTAL',
+    desc: 'Official digital home for Mind Empowered NGO, showcasing youth mental health programs, the Sponsor a Girl initiative, Dhriti festival highlights, testimonials, galleries, FAQs, and donation pathways.',
     img: '/projects/mind-empowered/cover.svg',
     cols: 'span 7',
     dark: true,
-    hasCaseStudy: false
+    hasCaseStudy: true
   },
   {
     id: 'myth-or-fact',
@@ -104,12 +104,12 @@ export const projects = [
     catLabel: 'INTERACTIVE QPR // SUICIDE PREVENTION',
     partner: 'With Mind Empowered',
     year: '2025',
-    meta: 'SERIOUS GAME // CARD SORTER',
-    desc: 'Gamified educational card-sorting simulator training players to rapidly distinguish life-saving suicide prevention realities from pervasive cultural fallacies.',
+    meta: 'CARD-SORTING TRAINING GAME',
+    desc: 'Tabletop-inspired educational card-sorting experience teaching participants to separate mental health myths from QPR-certified facts.',
     img: '/projects/myth-or-fact/cover.jpg',
     cols: 'span 6',
     dark: false,
-    hasCaseStudy: false
+    hasCaseStudy: true
   },
   {
     id: 'stickman-rescue',
@@ -120,12 +120,12 @@ export const projects = [
     catLabel: 'SERIOUS GAME // CRISIS INTERVENTION',
     partner: 'With Mind Empowered',
     year: '2025',
-    meta: 'QPR PROTOCOL // SIMULATOR',
-    desc: 'High-stakes interactive scenario training simulator teaching the QPR (Question, Persuade, Refer) intervention methodology through branching empathy choices.',
+    meta: 'QPR ROLE-PLAY SIMULATOR',
+    desc: 'Interactive role-playing simulator teaching the QPR (Question, Persuade, Refer) method for suicide prevention, empathy, and active listening.',
     img: '/projects/stickman-rescue/cover.jpg',
     cols: 'span 6',
     dark: true,
-    hasCaseStudy: false
+    hasCaseStudy: true
   },
   {
     id: 'signal-scout',
@@ -133,15 +133,15 @@ export const projects = [
     url: 'https://signal-scout-delta.vercel.app/',
     repo: null,
     category: ['web', 'impact'],
-    catLabel: 'URBAN COMPASSION SYSTEM // GATEKEEPER',
+    catLabel: 'URBAN COMPASSION SYSTEM // INTERACTIVE',
     partner: 'With Mind Empowered',
     year: '2024',
-    meta: 'CRISIS RADAR // PWA',
-    desc: 'Urban compassion system and interactive gatekeeper training platform equipping community scouts to initialize urban scanning, detect subtle distress signals, and coordinate timely support.',
+    meta: 'SIGNAL RECOGNITION SYSTEM',
+    desc: 'Interactive urban compassion experience created for Mind Empowered to guide users through recognizing subtle distress cues via a scanning-style interface.',
     img: '/projects/signal-scout/cover.jpg',
     cols: 'span 7',
     dark: true,
-    hasCaseStudy: false
+    hasCaseStudy: true
   },
   {
     id: 'feeling-fusion',
@@ -149,15 +149,15 @@ export const projects = [
     url: 'https://feeling-fusion.vercel.app/',
     repo: null,
     category: ['impact', 'web'],
-    catLabel: 'EMOTIONAL INTELLIGENCE // AUDIO-VISUAL',
+    catLabel: 'EMOTIONAL INTELLIGENCE // INTERACTIVE LAB',
     partner: 'With Mind Empowered',
     year: '2024',
-    meta: 'THE EMOTION LAB // SOUNDSCAPE',
-    desc: 'Experiential audio-visual emotion laboratory mapping complex affective states into harmonic color spectra and interactive biofeedback frequencies.',
+    meta: 'THE EMOTION LABORATORY',
+    desc: 'Playful emotion-laboratory web experience inviting learners to combine and explore emotional states through guided experiments.',
     img: '/projects/feeling-fusion/cover.jpg',
     cols: 'span 5',
     dark: false,
-    hasCaseStudy: false
+    hasCaseStudy: true
   },
   {
     id: 'little-big-feelings',
@@ -168,12 +168,12 @@ export const projects = [
     catLabel: 'CHILD PSYCHOLOGY // EMOTIONAL TOOLKIT',
     partner: 'With Mind Empowered',
     year: '2025',
-    meta: 'EDUCATIONAL MEMORY GAME',
-    desc: 'Engaging memory matching game and therapeutic toolkit helping children, parents, and counselors identify emotions, triggers, and healthy coping mechanisms.',
+    meta: 'MEMORY GAME & FEELING JOURNAL',
+    desc: 'Interactive emotional-literacy toolkit and memory game featuring Animo Adventure, A–Z Feelings Explorer, Feeling Fusion mode, and a kid-friendly Feeling Journal across 3 difficulty tiers.',
     img: '/projects/little-big-feelings/cover.jpg',
     cols: 'span 12',
     dark: false,
-    hasCaseStudy: false
+    hasCaseStudy: true
   },
   {
     id: 'athreya',
@@ -181,15 +181,15 @@ export const projects = [
     url: 'https://theathreya.com/',
     repo: null,
     category: ['web', 'branding'],
-    catLabel: 'AYURVEDA RETREAT // HOSPITALITY & CLINICAL WELLNESS',
+    catLabel: 'AYURVEDA RETREAT // HOSPITALITY & WELLNESS',
     partner: 'Direct Client Site',
     year: '2024',
     meta: 'HERITAGE CLINIC // RETREAT',
-    desc: 'Digital flagship and reservation portal for Kerala’s prestigious academic Ayurvedic retreat, offering bespoke panchakarma treatments, organic diets, and clinical care.',
+    desc: "Digital flagship and reservation portal for Kerala's Ayurvedic retreat offering panchakarma programs, wellness stays, and clinical care.",
     img: '/projects/athreya/cover.svg',
     cols: 'span 6',
     dark: false,
-    hasCaseStudy: false
+    hasCaseStudy: true
   },
   {
     id: 'edusphere',
@@ -200,12 +200,12 @@ export const projects = [
     catLabel: 'GLOBAL EDUCATION // NEW ZEALAND ADMISSIONS',
     partner: 'Direct Client Site',
     year: '2024',
-    meta: 'NZ IMMIGRATION // COUNSELING',
-    desc: 'Comprehensive New Zealand education consultancy platform guiding international scholars through university admissions, student visa compliance, and career pathways.',
+    meta: 'EDUCATION CONSULTANCY // NZ',
+    desc: 'New Zealand education consultancy website helping international students navigate admissions, visa compliance, and study pathways.',
     img: '/projects/edusphere/cover.svg',
     cols: 'span 6',
     dark: false,
-    hasCaseStudy: false
+    hasCaseStudy: true
   },
   {
     id: 'feline-insights',
@@ -213,31 +213,30 @@ export const projects = [
     url: 'https://felineinsights.com/',
     repo: null,
     category: ['web', 'branding'],
-    catLabel: 'FELINE SCIENCE // BEHAVIORAL RESEARCH REPOSITORY',
+    catLabel: 'FELINE SCIENCE // RESEARCH REPOSITORY',
     partner: 'Direct Client Site',
     year: '2024',
-    meta: 'RESEARCH // ANIMAL WELFARE',
-    desc: 'Specialized analytics and knowledge repository translating feline veterinary science, behavioral biology, and nutrition into accessible insights for caregivers.',
+    meta: 'BEHAVIOR & NUTRITION HUB',
+    desc: 'Specialized knowledge repository translating feline veterinary science, behavioral biology, and nutrition into practical guidance for caregivers.',
     img: '/projects/feline-insights/cover.svg',
     cols: 'span 6',
     dark: true,
-    hasCaseStudy: false
+    hasCaseStudy: true
   },
   {
     id: 'raj-remanan',
-    title: 'Raj Remanan — Motion Design',
+    title: 'Rajkumar Remanan — Design Portfolio',
     url: 'https://rajremanan.co.uk/',
     repo: null,
     category: ['branding', 'web'],
-    catLabel: 'MOTION GRAPHICS // 3D BROADCAST DESIGN PORTFOLIO',
+    catLabel: 'PRODUCT & UI // SENIOR DIGITAL DESIGNER',
     partner: 'Direct Client Site',
-    year: '2024',
-    meta: 'CGI SHOWREEL // UK STUDIO',
-    desc: 'High-energy portfolio and showreel showcase for UK-based motion graphic artist Raj Remanan, featuring kinetic typography, 3D broadcast renders, and brand films.',
+    year: '2025',
+    meta: 'WORDPRESS + ELEMENTOR // UK',
+    desc: 'Portfolio for London-based Senior Digital Designer Rajkumar Remanan, showcasing scalable product and brand systems built for CACI, JP Morgan Chase, Aviva, and John Lewis.',
     img: '/projects/raj-remanan/cover.svg',
     cols: 'span 6',
     dark: true,
-    hasCaseStudy: false
+    hasCaseStudy: true
   }
 ];
-

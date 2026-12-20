@@ -938,9 +938,11 @@ export default function HomeScreen() {
           {/* 1. Dhriti (7 cols) */}
           <div className="col-span-12 reveal-card" style={{ gridColumn: 'span 7' }}>
             <a
-              href="https://dhriti.mind-empowered.org/"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/work/dhriti"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/work/dhriti');
+              }}
               className="card-cream"
               data-cursor="explore"
               style={{ height: '100%', cursor: 'pointer', display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit' }}
@@ -948,23 +950,23 @@ export default function HomeScreen() {
               <div style={{ aspectRatio: '16/10', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
                 <img
                   alt="Dhriti"
-                  src="/projects/dhriti/cover.jpg"
+                  src="/work/dhriti/01-desktop-hero.jpg"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
                 <div className="badge-pill-dark" style={{ position: 'absolute', top: '12px', left: '12px' }}>
-                  <span className="font-label-caps">Youth Mental Health // Resilience</span>
+                  <span className="font-label-caps">Youth Mental Health // Festival Hub</span>
                 </div>
                 <div className="badge-pill-dark" style={{ position: 'absolute', bottom: '12px', right: '12px' }}>
-                  <span className="font-label-caps">VISIT LIVE</span>
-                  <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>open_in_new</span>
+                  <span className="font-label-caps">CASE STUDY</span>
+                  <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>arrow_forward</span>
                 </div>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginTop: 'auto' }}>
                 <div>
                   <h3 className="font-headline-sm">Dhriti</h3>
-                  <p className="font-body-sm" style={{ marginTop: '4px' }}>Kerala's first community-led youth mental health festival & empowerment platform, dismantling stigma through art, workshops, and human connection.</p>
+                  <p className="font-body-sm" style={{ marginTop: '4px' }}>Kerala&apos;s first community-led mental health festival website (Feb 14, 2026) with workshops, speakers, gallery, FAQs, and volunteer onboarding.</p>
                 </div>
-                <span className="font-label-caps" style={{ color: 'var(--outline)', flexShrink: 0 }}>2025</span>
+                <span className="font-label-caps" style={{ color: 'var(--outline)', flexShrink: 0 }}>2026</span>
               </div>
             </a>
           </div>
@@ -972,9 +974,11 @@ export default function HomeScreen() {
           {/* 2. Roseann Atelier (5 cols) */}
           <div className="col-span-12 reveal-card" style={{ gridColumn: 'span 5' }}>
             <a
-              href="https://rose-ann.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/work/roseann"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/work/roseann');
+              }}
               className="card-cream"
               data-cursor="explore"
               style={{ height: '100%', cursor: 'pointer', display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit' }}
@@ -982,15 +986,15 @@ export default function HomeScreen() {
               <div style={{ aspectRatio: '16/10', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
                 <img
                   alt="Roseann Atelier"
-                  src="/projects/roseann/cover.jpg"
+                  src="/work/roseann/01-cover.jpg"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
                 <div className="badge-pill-dark" style={{ position: 'absolute', top: '12px', left: '12px' }}>
                   <span className="font-label-caps">Haute Joaillerie // Atelier</span>
                 </div>
                 <div className="badge-pill-dark" style={{ position: 'absolute', bottom: '12px', right: '12px' }}>
-                  <span className="font-label-caps">VISIT LIVE</span>
-                  <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>open_in_new</span>
+                  <span className="font-label-caps">CASE STUDY</span>
+                  <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>arrow_forward</span>
                 </div>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginTop: 'auto' }}>

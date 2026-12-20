@@ -1,18 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useRouter } from '../../router/RouterContext';
 
 export default function Footer() {
   const { navigate } = useRouter();
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  function handleSubscribe(e) {
-    e.preventDefault();
-    if (email.trim()) {
-      setSubscribed(true);
-      setEmail('');
-    }
-  }
 
   return (
     <footer
@@ -59,7 +49,15 @@ export default function Footer() {
                 style={{ width: '18px', height: '18px', borderRadius: '50%', objectFit: 'contain', background: '#FFFFFF', padding: '1px' }}
               />
               <span className="font-label-caps" style={{ color: 'var(--on-primary-container)', fontSize: '11px' }}>
-                In Partnership with <a href="https://mind-empowered.org" target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'underline', textUnderlineOffset: '2px' }}>Mind Empowered NGO</a>
+                In Partnership with{' '}
+                <a
+                  href="https://mind-empowered.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#fff', textDecoration: 'underline', textUnderlineOffset: '2px' }}
+                >
+                  Mind Empowered NGO
+                </a>
               </span>
             </div>
           </div>
@@ -71,85 +69,110 @@ export default function Footer() {
             </span>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 'var(--space-xs)' }}>
               <li>
-                <span className="font-body-sm" style={{ color: 'var(--on-primary-container)', cursor: 'pointer' }} onClick={() => navigate('/', 'services')}>
-                  Services & Architecture
-                </span>
+                <a
+                  href="/#services"
+                  className="font-body-sm"
+                  style={{ color: 'var(--on-primary-container)', cursor: 'pointer', textDecoration: 'none' }}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate('/', 'services');
+                  }}
+                >
+                  Services &amp; Architecture
+                </a>
               </li>
               <li>
-                <span className="font-body-sm" style={{ color: 'var(--on-primary-container)', cursor: 'pointer' }} onClick={() => navigate('/work')}>
-                  Selected Works
-                </span>
+                <a
+                  href="/work"
+                  className="font-body-sm"
+                  style={{ color: 'var(--on-primary-container)', cursor: 'pointer', textDecoration: 'none' }}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate('/work');
+                  }}
+                >
+                  Selected Works &amp; Case Studies
+                </a>
               </li>
               <li>
-                <span className="font-body-sm" style={{ color: 'var(--on-primary-container)', cursor: 'pointer' }} onClick={() => navigate('/case-study')}>
-                  Case Study: Obsidian
-                </span>
+                <a
+                  href="/impact"
+                  className="font-body-sm"
+                  style={{ color: 'var(--on-primary-container)', cursor: 'pointer', textDecoration: 'none' }}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate('/impact');
+                  }}
+                >
+                  Impact &amp; Mind Empowered
+                </a>
               </li>
               <li>
-                <span className="font-body-sm" style={{ color: 'var(--on-primary-container)', cursor: 'pointer' }} onClick={() => navigate('/impact')}>
-                  Impact & Mind Empowered
-                </span>
+                <a
+                  href="/#process"
+                  className="font-body-sm"
+                  style={{ color: 'var(--on-primary-container)', cursor: 'pointer', textDecoration: 'none' }}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate('/', 'process');
+                  }}
+                >
+                  Methodology &amp; Process
+                </a>
               </li>
               <li>
-                <span className="font-body-sm" style={{ color: 'var(--on-primary-container)', cursor: 'pointer' }} onClick={() => navigate('/', 'process')}>
-                  Methodology & Process
-                </span>
-              </li>
-              <li>
-                <span className="font-body-sm" style={{ color: 'var(--on-primary-container)', cursor: 'pointer' }} onClick={() => navigate('/', 'insights')}>
+                <a
+                  href="/#insights"
+                  className="font-body-sm"
+                  style={{ color: 'var(--on-primary-container)', cursor: 'pointer', textDecoration: 'none' }}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate('/', 'insights');
+                  }}
+                >
                   Studio Insights
-                </span>
+                </a>
               </li>
             </ul>
           </div>
 
-          {/* Transmission Dispatch Newsletter */}
+          {/* Direct Studio Contact */}
           <div className="col-span-12" style={{ gridColumn: 'span 4' }}>
             <span className="font-label-caps" style={{ color: 'rgba(255,255,255,0.5)', display: 'block', marginBottom: 'var(--space-md)' }}>
-              Transmission Dispatch
+              Direct Contact
             </span>
             <p className="font-body-sm" style={{ color: 'var(--on-primary-container)', marginBottom: 'var(--space-md)' }}>
-              Practical dispatches on business process automation, automated content pipelines, founder branding, and conversion-focused web craft.
+              Have a project, automation brief, or partnership idea? Speak directly with our partners — no agency bloat.
             </p>
-            {subscribed ? (
-              <div style={{ padding: '0.75rem 1rem', background: 'rgba(255,255,255,0.08)', borderRadius: 'var(--rounded-md)', color: 'var(--accent-coral)' }}>
-                ✓ Terminal transmission registered.
-              </div>
-            ) : (
-              <form
-                onSubmit={handleSubscribe}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  background: 'var(--primary-container)',
-                  borderRadius: 'var(--rounded-full)',
-                  padding: '6px',
-                  border: '1px solid rgba(255,255,255,0.1)'
-                }}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: 'var(--space-md)' }}>
+              <a
+                href="mailto:hello@cyberaliens.in"
+                className="font-body-sm"
+                style={{ color: '#FFFFFF', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
               >
-                <input
-                  type="email"
-                  required
-                  placeholder="Enter your terminal address..."
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  style={{
-                    background: 'transparent',
-                    padding: '8px 16px',
-                    fontSize: '14px',
-                    color: 'var(--on-primary)',
-                    width: '100%'
-                  }}
-                />
-                <button
-                  type="submit"
-                  className="btn btn-secondary btn-sm"
-                  style={{ borderRadius: 'var(--rounded-full)', height: '36px', padding: '0 18px', flexShrink: 0 }}
-                >
-                  Subscribe
-                </button>
-              </form>
-            )}
+                <span className="material-symbols-outlined" style={{ fontSize: '18px', color: 'var(--accent-coral)' }}>mail</span>
+                <span>hello@cyberaliens.in</span>
+              </a>
+              <a
+                href="https://wa.me/918848172713?text=Hello%20Cyber%20Aliens%2C%20inquiring%20about%20a%20project"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-body-sm"
+                style={{ color: '#FFFFFF', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+              >
+                <span className="material-symbols-outlined" style={{ fontSize: '18px', color: 'var(--accent-coral)' }}>chat</span>
+                <span>+91 8848172713 (WhatsApp)</span>
+              </a>
+            </div>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              style={{ borderRadius: 'var(--rounded-full)', padding: '0 20px', height: '40px' }}
+              onClick={() => navigate('/proposal')}
+            >
+              <span>Request a Proposal</span>
+              <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>arrow_forward</span>
+            </button>
           </div>
         </div>
 
@@ -179,4 +202,3 @@ export default function Footer() {
     </footer>
   );
 }
-

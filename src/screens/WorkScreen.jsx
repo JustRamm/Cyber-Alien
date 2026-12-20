@@ -284,6 +284,26 @@ export default function WorkScreen() {
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                     <a
+                      href={`/work/${p.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate(`/work/${p.id}`);
+                      }}
+                      className="btn btn-sm"
+                      style={{
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        fontSize: '12px',
+                        backgroundColor: 'var(--accent-coral)',
+                        color: '#FFFFFF'
+                      }}
+                    >
+                      <span>Case Study</span>
+                      <span className="material-symbols-outlined" style={{ fontSize: '15px' }}>code</span>
+                    </a>
+                    <a
                       href={p.url}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -298,7 +318,7 @@ export default function WorkScreen() {
                         color: p.dark ? '#0A0A0A' : '#FFFFFF'
                       }}
                     >
-                      <span>Visit Live Platform</span>
+                      <span>Visit Live</span>
                       <span className="material-symbols-outlined" style={{ fontSize: '15px' }}>open_in_new</span>
                     </a>
                   </div>

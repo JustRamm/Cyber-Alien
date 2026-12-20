@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { insightPosts } from '../data/insights';
+import { projects } from '../data/projects';
+import { caseStudies } from '../data/caseStudies';
 
 const SITE_URL = 'https://cyberaliens.in';
 const DEFAULT_IMAGE = `${SITE_URL}/images/hero-monolith.jpg`;
@@ -36,12 +38,6 @@ const ROUTE_SEO = {
   '/confirmed': {
     title: 'Request Confirmed | Cyber Aliens',
     description: 'Your project inquiry has been logged with Cyber Aliens Studio.',
-    image: DEFAULT_IMAGE,
-    robots: 'noindex, nofollow'
-  },
-  '/case-study': {
-    title: 'Case Study | Cyber Aliens',
-    description: 'Studio engineering case study by Cyber Aliens.',
     image: DEFAULT_IMAGE,
     robots: 'noindex, nofollow'
   }
@@ -89,7 +85,42 @@ export default function useSeo(currentPath) {
     let meta = ROUTE_SEO[normalizedPath];
     let articleSchema = null;
 
-    if (normalizedPath.startsWith('/insights/')) {
+    if (normalizedPath.startsWith('/work/')) {
+      const slug = normalizedPath.replace('/work/', '');
+      const project = projects.find((p) => p.id === slug);
+      const study = project ? caseStudies[project.id] : null;
+
+      if (project && study) {
+        const heroImg = study.screens?.[0]?.file || project.img;
+        meta = {
+          title: `${project.title} — Engineering Case Study | Cyber Aliens`,
+          description: project.desc,
+          image: heroImg.startsWith('http') ? heroImg : `${SITE_URL}${heroImg}`,
+          robots: 'index, follow',
+          ogType: 'article'
+        };
+
+        articleSchema = {
+          '@context': 'https://schema.org',
+          '@type': 'CreativeWork',
+          name: `${project.title} — Engineering Case Study`,
+          description: project.desc,
+          url: `${SITE_URL}${normalizedPath}`,
+          image: meta.image,
+          creator: {
+            '@id': `${SITE_URL}/#organization`
+          },
+          about: study.stack.join(', ')
+        };
+      } else {
+        meta = {
+          title: '404 — Page Not Found | Cyber Aliens',
+          description: 'The requested Cyber Aliens case study could not be found.',
+          image: DEFAULT_IMAGE,
+          robots: 'noindex, nofollow'
+        };
+      }
+    } else if (normalizedPath.startsWith('/insights/')) {
       const slug = normalizedPath.replace('/insights/', '');
       const post = insightPosts.find((p) => p.slug === slug);
 

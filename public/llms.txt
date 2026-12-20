@@ -19,9 +19,26 @@
 
 ## Key Pages
 - Home: https://cyberaliens.in/
-- Selected Work & Portfolio: https://cyberaliens.in/work
+- Selected Work & Case Studies: https://cyberaliens.in/work
 - Social Impact & Mind Empowered Partnership: https://cyberaliens.in/impact
 - Request a Proposal / Book a Call: https://cyberaliens.in/proposal
+
+## Engineering Case Studies
+- Dhriti (Mental Health Festival Hub): https://cyberaliens.in/work/dhriti
+- Words of Wisdom (Anti-Stigma Learning Module): https://cyberaliens.in/work/words-of-wisdom
+- Roseann Atelier (Architectural & Gothic Jewelry): https://cyberaliens.in/work/roseann
+- LEELA Driving School (MVD Approved Academy & RTO Mock Test): https://cyberaliens.in/work/leela-driving-school
+- Starlet 5.0 (All-Women Assistive Tech Hackathon): https://cyberaliens.in/work/starlet
+- Mind Empowered Portal (Youth Empowerment NGO): https://cyberaliens.in/work/mind-empowered
+- Myth or Fact? QPR Game: https://cyberaliens.in/work/myth-or-fact
+- Stickman to the Rescue (QPR Simulator): https://cyberaliens.in/work/stickman-rescue
+- Signal Scout (Urban Compassion System): https://cyberaliens.in/work/signal-scout
+- Feeling Fusion (Emotion Laboratory): https://cyberaliens.in/work/feeling-fusion
+- Little Big Feelings (Child Emotional Toolkit): https://cyberaliens.in/work/little-big-feelings
+- Athreya Ayurveda Center: https://cyberaliens.in/work/athreya
+- EduSphereNZ: https://cyberaliens.in/work/edusphere
+- Feline Insights: https://cyberaliens.in/work/feline-insights
+- Rajkumar Remanan — Design Portfolio: https://cyberaliens.in/work/raj-remanan
 
 ## Studio Journals (Insights by Sai Krishna)
 - Why Most Business Websites Fail (And How CyberAliens Builds Sites That Convert): https://cyberaliens.in/insights/why-most-business-websites-fail-and-how-cyberaliens-builds-sites-that-convert

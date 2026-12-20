@@ -24,14 +24,17 @@ function ScreenRenderer() {
     return <JournalScreen slug={slug} />;
   }
 
+  if (currentPath.startsWith('/work/')) {
+    const slug = currentPath.replace('/work/', '');
+    return <CaseStudyScreen slug={slug} />;
+  }
+
   switch (currentPath) {
     case '/':
     case '/home':
       return <HomeScreen />;
     case '/work':
       return <WorkScreen />;
-    case '/case-study':
-      return <CaseStudyScreen />;
     case '/impact':
       return <ImpactScreen />;
     case '/proposal':

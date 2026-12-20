@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!assets/|images/|projects/|brand/|team/|robots\\.txt|sitemap\\.xml|llms\\.txt|manifest\\.json).*)",
+      "source": "/((?!assets/|images/|projects/|brand/|team/|robots\\.txt|sitemap\\.xml|llms\\.txt|manifest\\.json|.*\\.(?:jpg|jpeg|png|svg|webp|gif|ico|css|js|json|txt|xml|woff2?)$).*)",
       "destination": "/index.html"
     }
   ],
