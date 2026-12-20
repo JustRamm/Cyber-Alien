@@ -178,7 +178,7 @@ export const projects = [
   {
     id: 'athreya',
     title: 'Athreya Ayurveda Center',
-    url: 'http://theathreya.com',
+    url: 'https://theathreya.com/',
     repo: null,
     category: ['web', 'branding'],
     catLabel: 'AYURVEDA RETREAT // HOSPITALITY & CLINICAL WELLNESS',

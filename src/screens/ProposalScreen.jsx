@@ -1,5 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from '../router/RouterContext';
+
+const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024; // 15MB practical limit for Apps Script base64 uploads
+
+function readFileAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = String(reader.result || '');
+      const base64 = result.includes(',') ? result.split(',')[1] : result;
+      resolve(base64);
+    };
+    reader.onerror = () => reject(new Error('Could not read attached file.'));
+    reader.readAsDataURL(file);
+  });
+}
 
 export default function ProposalScreen() {
   const { navigate } = useRouter();
@@ -8,7 +23,9 @@ export default function ProposalScreen() {
   const [selectedBudget, setSelectedBudget] = useState('₹25k - ₹75k');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [dragOver, setDragOver] = useState(false);
+  const [attachedFile, setAttachedFile] = useState(null);
   const [fileName, setFileName] = useState(null);
+  const [fileError, setFileError] = useState('');
 
   const [formData, setFormData] = useState({
     name: '',
@@ -18,6 +35,11 @@ export default function ProposalScreen() {
   });
 
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+
+  const DEFAULT_GOOGLE_SCRIPT_URL =
+    'https://script.google.com/macros/s/AKfycbwEckLfyiTAbrfSMbc_YH8eLWj0UqsKnR8_NVdu-Ch6FMRU2rn0L7HncwZDKyzvUJZR4A/exec';
+  const GOOGLE_SCRIPT_URL = (import.meta.env.VITE_GOOGLE_SCRIPT_URL || DEFAULT_GOOGLE_SCRIPT_URL).trim();
 
   const services = [
     'Business Process Automation',
@@ -29,6 +51,40 @@ export default function ProposalScreen() {
     'Platform Development',
     'Digital Marketing'
   ];
+
+  useEffect(() => {
+    try {
+      const preselected = sessionStorage.getItem('cyberalien_preselect_service');
+      if (preselected && services.includes(preselected)) {
+        setSelectedServices([preselected]);
+        sessionStorage.removeItem('cyberalien_preselect_service');
+      }
+    } catch {
+      // ignore sessionStorage errors
+    }
+  }, []);
+
+  function handleSelectFile(file) {
+    setFileError('');
+    if (!file) return;
+    if (file.size > MAX_FILE_SIZE_BYTES) {
+      setAttachedFile(null);
+      setFileName(null);
+      setFileError('File exceeds 15MB limit. Please compress it or paste a Drive/Figma link in Project Details.');
+      return;
+    }
+    setAttachedFile(file);
+    setFileName(file.name);
+  }
+
+  function handleClearFile(e) {
+    e.stopPropagation();
+    setAttachedFile(null);
+    setFileName(null);
+    setFileError('');
+    const input = document.getElementById('rfp-file-input');
+    if (input) input.value = '';
+  }
 
   const budgets = [
     'Under ₹25k',
@@ -53,11 +109,20 @@ export default function ProposalScreen() {
     setTimeout(() => setCopiedEmail(false), 2000);
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    if (submitting) return;
+
+    setSubmitError('');
+
+    if (!GOOGLE_SCRIPT_URL) {
+      setSubmitError('Submission endpoint is not configured yet. Add VITE_GOOGLE_SCRIPT_URL to your .env file and rebuild.');
+      return;
+    }
+
     setSubmitting(true);
-    
-    // Package submission telemetry for confirmation screen
+
+    // Package submission telemetry for confirmation screen & Google Sheets table
     const submissionData = {
       name: formData.name.trim() || 'Partner Inquiry',
       email: formData.email.trim() || 'hello@cyberaliens.in',
@@ -66,18 +131,68 @@ export default function ProposalScreen() {
       budget: selectedBudget || '₹25k - ₹75k',
       targetWindow: 'Discovery Call • Next Available Slot',
       scope: formData.scope.trim() || 'Exploring business process automation, automated content systems, and custom web/platform development.',
+      attachmentName: fileName || '',
+      timestamp: new Date().toISOString(),
       id: `CA-${Math.floor(1000 + Math.random() * 9000)}`
     };
 
     try {
-      sessionStorage.setItem('cyberalien_submission', JSON.stringify(submissionData));
-    } catch (err) {
-      console.warn('Could not save submission to sessionStorage', err);
-    }
+      let attachmentPayload = {};
+      if (attachedFile) {
+        const attachmentBase64 = await readFileAsBase64(attachedFile);
+        attachmentPayload = {
+          attachmentName: attachedFile.name,
+          attachmentMimeType: attachedFile.type || 'application/octet-stream',
+          attachmentBase64
+        };
+      }
 
-    setTimeout(() => {
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify({
+          ...submissionData,
+          ...attachmentPayload
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`Server responded with status ${response.status}`);
+      }
+
+      const rawText = await response.text();
+      let result = null;
+      try {
+        result = JSON.parse(rawText);
+      } catch {
+        throw new Error('Unexpected response from Google Apps Script. Make sure the Web App is deployed with access set to "Anyone".');
+      }
+
+      if (result.status !== 'success') {
+        throw new Error(result.message || 'Could not log your proposal request.');
+      }
+
+      const savedSubmission = {
+        ...submissionData,
+        attachmentUrl: result.attachmentUrl || ''
+      };
+
+      try {
+        sessionStorage.setItem('cyberalien_submission', JSON.stringify(savedSubmission));
+      } catch (err) {
+        console.warn('Could not save submission to sessionStorage', err);
+      }
+
       navigate('/confirmed');
-    }, 400);
+    } catch (err) {
+      console.error('Proposal submission failed:', err);
+      setSubmitError(
+        err?.message || 'Unable to send your request right now. Please try again or email hello@cyberaliens.in directly.'
+      );
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -384,40 +499,90 @@ export default function ProposalScreen() {
                     e.preventDefault();
                     setDragOver(false);
                     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-                      setFileName(e.dataTransfer.files[0].name);
+                      handleSelectFile(e.dataTransfer.files[0]);
                     }
                   }}
                   style={{
-                    border: `1.5px dashed ${dragOver ? 'var(--accent-coral)' : 'var(--outline-variant)'}`,
+                    border: `1.5px dashed ${fileError ? 'var(--accent-coral)' : dragOver ? 'var(--accent-coral)' : 'var(--outline-variant)'}`,
                     borderRadius: 'var(--rounded-lg)',
                     padding: 'var(--space-lg)',
                     backgroundColor: dragOver ? 'rgba(244, 63, 94, 0.04)' : 'var(--surface-container-low)',
                     textAlign: 'center',
                     cursor: 'pointer',
-                    transition: 'all var(--transition-fast)'
+                    transition: 'all var(--transition-fast)',
+                    position: 'relative'
                   }}
                   onClick={() => document.getElementById('rfp-file-input').click()}
                 >
                   <input
                     type="file"
                     id="rfp-file-input"
+                    accept=".pdf,.png,.jpg,.jpeg,.webp,.fig,.zip,.doc,.docx,.ppt,.pptx,.txt"
                     style={{ display: 'none' }}
                     onChange={(e) => {
                       if (e.target.files && e.target.files[0]) {
-                        setFileName(e.target.files[0].name);
+                        handleSelectFile(e.target.files[0]);
                       }
                     }}
                   />
                   <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--surface-container)', margin: '0 auto 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-secondary)' }}>
-                    <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>upload_file</span>
+                    <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>
+                      {fileName ? 'task' : 'upload_file'}
+                    </span>
                   </div>
                   <p className="font-body-sm" style={{ fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '2px' }}>
                     {fileName ? `Attached: ${fileName}` : 'Have an RFP or pitch deck? Drag & drop or attach files'}
                   </p>
-                  <p className="font-label-caps" style={{ color: 'var(--outline)' }}>
-                    PDF, FIGMA, ZIP UP TO 50MB
+                  <p className="font-label-caps" style={{ color: fileError ? 'var(--accent-coral)' : 'var(--outline)' }}>
+                    {fileError || 'PDF, FIG, PNG, JPG, ZIP UP TO 15MB • SAVED TO GOOGLE DRIVE'}
                   </p>
+                  {fileName && (
+                    <button
+                      type="button"
+                      onClick={handleClearFile}
+                      style={{
+                        marginTop: '10px',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        padding: '4px 12px',
+                        borderRadius: '9999px',
+                        background: 'var(--surface-container)',
+                        color: 'var(--text-primary)',
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>close</span>
+                      <span>Remove file</span>
+                    </button>
+                  )}
                 </div>
+
+                {/* Error feedback */}
+                {submitError && (
+                  <div
+                    role="alert"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '10px',
+                      padding: '12px 16px',
+                      borderRadius: 'var(--rounded-md)',
+                      backgroundColor: 'rgba(244, 63, 94, 0.08)',
+                      border: '1px solid rgba(244, 63, 94, 0.28)',
+                      color: 'var(--text-primary)',
+                      fontSize: '13px',
+                      lineHeight: 1.5
+                    }}
+                  >
+                    <span className="material-symbols-outlined" style={{ fontSize: '18px', color: 'var(--accent-coral)', flexShrink: 0, marginTop: '1px' }}>
+                      error
+                    </span>
+                    <span>{submitError}</span>
+                  </div>
+                )}
 
                 {/* Send Request Button */}
                 <button

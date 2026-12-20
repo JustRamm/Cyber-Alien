@@ -4,37 +4,100 @@ import { useRouter } from '../router/RouterContext';
 export default function ConfirmationScreen() {
   const { navigate } = useRouter();
 
-  const [submission, setSubmission] = useState({
-    name: 'Partner Inquiry',
-    email: 'hello@cyberaliens.in',
-    company: 'Your Organization',
-    capabilities: ['Business Process Automation', 'Automated Content Management', 'Web Design'],
-    budget: '₹25k - ₹75k',
-    targetWindow: 'Discovery Call • Next Available Slot',
-    scope: 'Exploring business process automation, automated content systems, and custom web/platform development.',
-    id: 'CA-9481'
-  });
+  const [submission, setSubmission] = useState(null);
 
   useEffect(() => {
     try {
       const stored = sessionStorage.getItem('cyberalien_submission');
       if (stored) {
         const parsed = JSON.parse(stored);
-        setSubmission(prev => ({
-          name: parsed.name || prev.name,
-          email: parsed.email || prev.email,
-          company: parsed.company || prev.company,
-          capabilities: (parsed.capabilities && parsed.capabilities.length > 0) ? parsed.capabilities : prev.capabilities,
-          budget: parsed.budget || prev.budget,
-          targetWindow: parsed.targetWindow || prev.targetWindow,
-          scope: parsed.scope || prev.scope,
-          id: parsed.id || prev.id
-        }));
+        if (parsed && parsed.id && parsed.email) {
+          setSubmission({
+            name: parsed.name || 'Partner',
+            email: parsed.email,
+            company: parsed.company || '',
+            capabilities: Array.isArray(parsed.capabilities) ? parsed.capabilities : [],
+            budget: parsed.budget || 'Not specified',
+            targetWindow: parsed.targetWindow || 'Discovery Call • Next Available Slot',
+            scope: parsed.scope || '',
+            attachmentName: parsed.attachmentName || '',
+            timestamp: parsed.timestamp || '',
+            id: parsed.id
+          });
+        }
       }
-    } catch (e) {
-      // fallback gracefully to default design mockup values
+    } catch {
+      setSubmission(null);
     }
   }, []);
+
+  if (!submission) {
+    return (
+      <main style={{ width: '100%', minHeight: '100vh', paddingTop: '7rem', paddingBottom: '6rem', backgroundColor: 'var(--surface)' }}>
+        <div className="container-max" style={{ padding: '0 var(--space-md)' }}>
+          <section
+            style={{
+              maxWidth: '640px',
+              margin: '2rem auto',
+              background: '#FFFFFF',
+              border: '1px solid var(--border-subtle)',
+              borderRadius: '24px',
+              padding: 'clamp(2rem, 5vw, 3.5rem)',
+              textAlign: 'center',
+              boxShadow: '0 4px 30px rgba(0, 0, 0, 0.03)'
+            }}
+          >
+            <div
+              className="badge-pill-dark"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '1.5rem' }}
+            >
+              <span className="beacon-dot"></span>
+              <span className="font-label-caps" style={{ color: '#FFFFFF' }}>
+                NO ACTIVE SUBMISSION
+              </span>
+            </div>
+            <h1
+              className="font-headline-lg"
+              style={{ fontSize: 'clamp(28px, 4vw, 40px)', marginBottom: '0.75rem', color: 'var(--text-primary)' }}
+            >
+              No recent request found.
+            </h1>
+            <p
+              className="font-body-md"
+              style={{ color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '2rem' }}
+            >
+              Submit the proposal form to receive your request ID and confirmation summary here.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px' }}>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => navigate('/proposal')}
+              >
+                <span>Start a Proposal</span>
+                <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>arrow_forward</span>
+              </button>
+              <button
+                type="button"
+                className="btn btn-surface"
+                onClick={() => navigate('/')}
+              >
+                <span>Back to Home</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    );
+  }
+
+  const formattedDate = submission.timestamp
+    ? new Date(submission.timestamp).toLocaleDateString('en-IN', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      }).toUpperCase()
+    : 'LOGGED';
 
   return (
     <main style={{ width: '100%', minHeight: '100vh', paddingTop: '6.5rem', paddingBottom: '6rem', backgroundColor: 'var(--surface)' }}>
@@ -77,7 +140,7 @@ export default function ConfirmationScreen() {
                 color: 'var(--text-secondary)'
               }}
             >
-              TRANSMISSION CONFIRMED // PROTOCOL 2026.08
+              TRANSMISSION CONFIRMED // {formattedDate}
             </span>
           </div>
 
@@ -397,7 +460,7 @@ export default function ConfirmationScreen() {
                 <polyline points="22,6 12,13 2,6"/>
               </svg>
             </span>
-            <span>A confirmation receipt and calendar hold was also dispatched to your email.</span>
+            <span>Your inquiry is logged directly in our studio queue. We&apos;ll reply personally to your email with next steps and call slots.</span>
           </div>
         </div>
 
@@ -907,7 +970,7 @@ export default function ConfirmationScreen() {
                     gap: '6px'
                   }}
                 >
-                  The 4-Stage Sprint Trajectory →
+                  The 5-Step Onboarding Process →
                 </h3>
 
                 <p
@@ -993,7 +1056,7 @@ export default function ConfirmationScreen() {
                 </div>
 
                 <a
-                  href="https://wa.me/919999999999?text=Hello%20Cyber%20Aliens%2C%20inquiring%20about%20a%20project"
+                  href="https://wa.me/918848172713?text=Hello%20Cyber%20Aliens%2C%20inquiring%20about%20a%20project"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{ textDecoration: 'none' }}
@@ -1028,7 +1091,7 @@ export default function ConfirmationScreen() {
 
               {/* WhatsApp Action Box */}
               <a
-                href="https://wa.me/919999999999?text=Hello%20Cyber%20Aliens%2C%20inquiring%20about%20a%20project"
+                href="https://wa.me/918848172713?text=Hello%20Cyber%20Aliens%2C%20inquiring%20about%20a%20project"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -1065,7 +1128,7 @@ export default function ConfirmationScreen() {
                       Studio Ops Channel
                     </div>
                     <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
-                      &lt;5min response interval
+                      &lt; 2 hour partner response
                     </div>
                   </div>
                 </div>

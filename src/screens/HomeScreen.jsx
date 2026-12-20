@@ -8,6 +8,29 @@ export default function HomeScreen() {
   const { navigate } = useRouter();
   const [heroZoomOpen, setHeroZoomOpen] = useState(false);
 
+  const openProposalForService = (serviceName) => {
+    try {
+      sessionStorage.setItem('cyberalien_preselect_service', serviceName);
+    } catch {
+      // ignore sessionStorage errors
+    }
+    navigate('/proposal');
+  };
+
+  const getServiceCardProps = (serviceName) => ({
+    role: 'button',
+    tabIndex: 0,
+    'data-cursor': 'explore',
+    'aria-label': `Request a proposal for ${serviceName}`,
+    onClick: () => openProposalForService(serviceName),
+    onKeyDown: (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openProposalForService(serviceName);
+      }
+    }
+  });
+
   useEffect(() => {
     if (!heroZoomOpen) return;
     const prevOverflow = document.body.style.overflow;
@@ -262,16 +285,7 @@ export default function HomeScreen() {
           <div className="services-card-item col-span-12 reveal-card" style={{ gridColumn: 'span 7' }}>
             <TiltCard
               className="card-cream"
-              role="button"
-              tabIndex={0}
-              data-cursor="explore"
-              onClick={() => navigate('/proposal')}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  navigate('/proposal');
-                }
-              }}
+              {...getServiceCardProps('Business Process Automation')}
               maxTilt={4.5}
               style={{ height: '100%', display: 'flex', flexDirection: 'column', cursor: 'pointer' }}
             >
@@ -332,8 +346,9 @@ export default function HomeScreen() {
             <div className="services-card-item services-subcard">
               <TiltCard
                 className="card-cream"
+                {...getServiceCardProps('Automated Content Management')}
                 maxTilt={5}
-                style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
+                style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', cursor: 'pointer' }}
               >
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-md)' }}>
@@ -366,9 +381,10 @@ export default function HomeScreen() {
             <div className="services-card-item services-subcard">
               <TiltCard
                 className="card-monolith"
+                {...getServiceCardProps('Social Media for Founders')}
                 maxTilt={5}
                 isDark={true}
-                style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
+                style={{ height: '100%', display: 'flex', flexDirection: 'column', cursor: 'pointer' }}
               >
                 <div className="services-card-img-wrap" style={{ aspectRatio: '16/9', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
                   <img
@@ -398,8 +414,9 @@ export default function HomeScreen() {
           <div className="services-card-item col-span-12 reveal-card" style={{ gridColumn: 'span 4' }}>
             <TiltCard
               className="card-cream"
+              {...getServiceCardProps('Web Design')}
               maxTilt={5.5}
-              style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
+              style={{ height: '100%', display: 'flex', flexDirection: 'column', cursor: 'pointer' }}
             >
               <div className="services-card-img-wrap" style={{ aspectRatio: '16/10', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
                 <img
@@ -422,8 +439,9 @@ export default function HomeScreen() {
           <div className="services-card-item col-span-12 reveal-card" style={{ gridColumn: 'span 4' }}>
             <TiltCard
               className="card-cream"
+              {...getServiceCardProps('WordPress Development')}
               maxTilt={5.5}
-              style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
+              style={{ height: '100%', display: 'flex', flexDirection: 'column', cursor: 'pointer' }}
             >
               <div className="services-card-img-wrap" style={{ aspectRatio: '16/10', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
                 <img
@@ -449,8 +467,9 @@ export default function HomeScreen() {
           <div className="services-card-item col-span-12 reveal-card" style={{ gridColumn: 'span 4' }}>
             <TiltCard
               className="card-cream"
+              {...getServiceCardProps('App Design')}
               maxTilt={5.5}
-              style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
+              style={{ height: '100%', display: 'flex', flexDirection: 'column', cursor: 'pointer' }}
             >
               <div className="services-card-img-wrap" style={{ aspectRatio: '16/10', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
                 <img
@@ -473,8 +492,9 @@ export default function HomeScreen() {
           <div className="services-card-item col-span-12 reveal-card" style={{ gridColumn: 'span 6' }}>
             <TiltCard
               className="card-cream"
+              {...getServiceCardProps('Platform Development')}
               maxTilt={5}
-              style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: 'var(--surface-container-high)' }}
+              style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: 'var(--surface-container-high)', cursor: 'pointer' }}
             >
               <div>
                 <div className="badge-dispatch" style={{ background: 'var(--surface)', marginBottom: 'var(--space-md)' }}>
@@ -523,8 +543,9 @@ export default function HomeScreen() {
           <div className="services-card-item col-span-12 reveal-card" style={{ gridColumn: 'span 6' }}>
             <TiltCard
               className="card-cream"
+              {...getServiceCardProps('Digital Marketing')}
               maxTilt={5}
-              style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
+              style={{ height: '100%', display: 'flex', flexDirection: 'column', cursor: 'pointer' }}
             >
               <div className="services-card-img-wrap" style={{ aspectRatio: '16/9', borderRadius: 'var(--rounded-DEFAULT)', overflow: 'hidden', position: 'relative', marginBottom: 'var(--space-md)' }}>
                 <img
@@ -1332,7 +1353,7 @@ export default function HomeScreen() {
             >
               <span style={{ color: 'var(--text-secondary)', fontFamily: 'monospace' }}>BUSINESS DEVELOPMENT</span>
               <a
-                href="#proposal"
+                href="/proposal"
                 onClick={(e) => {
                   e.preventDefault();
                   navigate('/proposal');
@@ -1572,7 +1593,7 @@ export default function HomeScreen() {
             >
               <span style={{ color: 'var(--text-secondary)', fontFamily: 'monospace' }}>SOFTWARE LEAD</span>
               <a
-                href="#proposal"
+                href="/proposal"
                 onClick={(e) => {
                   e.preventDefault();
                   navigate('/proposal');
@@ -1592,7 +1613,7 @@ export default function HomeScreen() {
             </div>
           </div>
 
-          {/* MEMBER 3: ASNA */}
+          {/* MEMBER 3: FATHIMA ASNA */}
           <div
             className="partner-card-item"
             style={{
@@ -1665,7 +1686,7 @@ export default function HomeScreen() {
                   }}
                 >
                   <img
-                    alt="Asna"
+                    alt="Fathima Asna"
                     src="/team/Asna.png"
                     style={{
                       width: '100%',
@@ -1750,7 +1771,7 @@ export default function HomeScreen() {
                   margin: '0 0 4px 0'
                 }}
               >
-                Asna
+                Fathima Asna
               </h3>
               <p
                 className="font-label-caps"
@@ -1811,7 +1832,7 @@ export default function HomeScreen() {
             >
               <span style={{ color: 'var(--text-secondary)', fontFamily: 'monospace' }}>BUSINESS DEVELOPMENT</span>
               <a
-                href="#proposal"
+                href="/proposal"
                 onClick={(e) => {
                   e.preventDefault();
                   navigate('/proposal');
@@ -1936,7 +1957,7 @@ export default function HomeScreen() {
             </div>
             <div>
               <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-primary)' }}>
-                Direct Slack / Signal Comms
+                Direct WhatsApp / Slack Comms
               </div>
               <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
                 Sub-2 hour partner response during production cycles.

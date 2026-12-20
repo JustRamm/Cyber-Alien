@@ -1,11 +1,15 @@
 import React from 'react';
 import { useRouter } from '../router/RouterContext';
 import { insightPosts } from '../data/insights';
+import NotFoundScreen from './NotFoundScreen';
 
 export default function JournalScreen({ slug }) {
   const { navigate } = useRouter();
 
-  const post = insightPosts.find((p) => p.slug === slug) || insightPosts[0];
+  const post = insightPosts.find((p) => p.slug === slug);
+  if (!post) {
+    return <NotFoundScreen />;
+  }
   const relatedPosts = insightPosts.filter((p) => p.slug !== post.slug);
 
   const scrollToSection = (idx) => {

@@ -1,0 +1,16 @@
+{
+  "name": "Cyber Aliens — Design, Automation & Software Studio",
+  "short_name": "Cyber Aliens",
+  "description": "Creative design, business process automation, and software studio led by Abiram T Bijoy, Sai Krishna, and Fathima Asna.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F5",
+  "theme_color": "#0A0A0A",
+  "icons": [
+    {
+      "src": "/brand/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
