@@ -1719,7 +1719,7 @@ export default function HomeScreen() {
                     zIndex: 3
                   }}
                 >
-                  03 // BIZ DEV
+                  03 // FDE
                 </div>
 
                 <div
@@ -1760,7 +1760,7 @@ export default function HomeScreen() {
                 >
                   <span style={{ width: '5px', height: '5px', borderRadius: '50%', backgroundColor: 'var(--accent-coral)' }}></span>
                   <span style={{ fontSize: '10px', color: '#FFFFFF', fontWeight: 600, letterSpacing: '0.06em' }}>
-                    BUSINESS DEVELOPMENT &amp; CLIENT OPS
+                    FORWARD DEPLOYED ENGINEERING
                   </span>
                 </div>
               </div>
@@ -1787,7 +1787,7 @@ export default function HomeScreen() {
                   marginBottom: '12px'
                 }}
               >
-                PARTNER // BUSINESS DEVELOPMENT
+                PARTNER // FORWARD DEPLOYED ENGINEER
               </p>
 
               {/* Bio */}
@@ -1799,12 +1799,12 @@ export default function HomeScreen() {
                   marginBottom: '18px'
                 }}
               >
-                Spearheads business development, client onboarding, and partnership operations—guiding organizations from initial discovery to sustained growth across automation, content, and brand initiatives.
+                Operates as a Forward Deployed Engineer (FDE)—bridging clients and engineering to integrate systems, deploy tailored automation and software workflows, and deliver reliable production solutions on the ground.
               </p>
 
               {/* Stack Chips */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '20px' }}>
-                {['Client Relations', 'Account Growth', 'Discovery Ops', 'Brand Partnerships'].map((s, idx) => (
+                {['Forward Deployment', 'Systems Integration', 'Client Engineering', 'Solution Delivery'].map((s, idx) => (
                   <span
                     key={idx}
                     style={{
@@ -1834,7 +1834,7 @@ export default function HomeScreen() {
                 fontSize: '12px'
               }}
             >
-              <span style={{ color: 'var(--text-secondary)', fontFamily: 'monospace' }}>BUSINESS DEVELOPMENT</span>
+              <span style={{ color: 'var(--text-secondary)', fontFamily: 'monospace' }}>FDE ENGINEER</span>
               <a
                 href="/proposal"
                 onClick={(e) => {

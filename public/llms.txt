@@ -5,7 +5,7 @@
 ## Core Partners (Leadership)
 - **Abiram T Bijoy** — Partner & Software Lead. Directs software engineering, business process automation pipelines, full-stack web development, and platform architecture.
 - **Sai Krishna** — Partner & Business Development. Leads business development, client strategy, strategic partnerships, founder outreach, and writes studio insights.
-- **Fathima Asna** — Partner & Business Development. Spearheads business development, client onboarding, account growth, discovery operations, and brand partnerships.
+- **Fathima Asna** — Partner & Forward Deployed Engineer (FDE). Bridges clients and engineering to integrate systems, deploy tailored automation and software workflows, and deliver production solutions.
 
 ## Services
 1. **Business Process Automation** — Custom workflow automations, API integrations, and resilient operational pipelines.
