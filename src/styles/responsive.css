@@ -16,8 +16,13 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: calc(1.5rem + 54px + 10px) 16px 24px 16px;
+  padding-top: calc(max(1rem, env(safe-area-inset-top)) + 54px + 12px);
+  padding-right: max(16px, env(safe-area-inset-right));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  padding-left: max(16px, env(safe-area-inset-left));
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1);
@@ -179,6 +184,17 @@
     grid-column: 1 / -1 !important;
     min-width: 0;
   }
+
+  /* 2-column tablet layout for 4-card telemetry & spec strips */
+  .case-stat-col,
+  .case-spec-col {
+    grid-column: span 6 / span 6 !important;
+  }
+
+  /* Stack proposal split cleanly on tablets so form inputs stay spacious */
+  .proposal-layout-col {
+    grid-column: 1 / -1 !important;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -251,6 +267,57 @@
 
   .show-mobile {
     display: block !important;
+  }
+
+  /* Stack key/value spec & audit tables vertically on phones */
+  .spec-table-row {
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+    align-items: flex-start !important;
+  }
+
+  /* Prevent card padding from cramping small Android / iPhone SE screens */
+  .card-monolith,
+  .card-cream {
+    padding: clamp(1.1rem, 4.5vw, 1.5rem) !important;
+    border-radius: 20px !important;
+  }
+
+  /* Comfortable tap sizing & wrapping for buttons on narrow viewports */
+  .btn {
+    min-height: 44px;
+    padding: 0 1.25rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .btn-sm {
+    min-height: 40px;
+    padding: 0 1rem;
+  }
+
+  /* Filter chips & nav links comfortable touch size */
+  .filter-chip {
+    min-height: 38px;
+    padding: 0.45rem 0.95rem;
+    font-size: 11px;
+  }
+
+  /* Keep main content safely clear of top pill & side notches */
+  main {
+    padding-top: calc(max(1rem, env(safe-area-inset-top)) + 54px + 1.75rem) !important;
+  }
+
+  /* Tighter marquee spacing on small screens */
+  .marquee-track {
+    gap: var(--space-lg);
+  }
+
+  /* Safe-area bottom padding on footer */
+  footer {
+    padding-bottom: max(var(--space-2xl), env(safe-area-inset-bottom)) !important;
+    padding-left: max(1rem, env(safe-area-inset-left)) !important;
+    padding-right: max(1rem, env(safe-area-inset-right)) !important;
   }
 
   /* WHAT WE OFFER — MOBILE HORIZONTAL SWIPEABLE CAROUSEL */
@@ -380,8 +447,8 @@
   .partner-card-item {
     flex: 0 0 84vw !important;
     max-width: 320px !important;
-    min-width: 270px !important;
-    padding: 20px !important;
+    min-width: 260px !important;
+    padding: 18px !important;
     scroll-snap-align: center !important;
     scroll-snap-stop: normal !important;
     display: flex !important;

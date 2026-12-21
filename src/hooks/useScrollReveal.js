@@ -10,17 +10,18 @@ import { useEffect } from 'react';
  */
 export default function useScrollReveal(triggerKey) {
   useEffect(() => {
-    // If reduced motion is preferred, immediately reveal all elements without transitions
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll(
-        '.reveal-headline, .reveal-card, .reveal-fade, .reveal-stagger, [data-reveal]'
-      ).forEach((el) => el.classList.add('is-revealed'));
+    const targets = document.querySelectorAll(
+      '.reveal-headline, .reveal-card, .reveal-fade, .reveal-stagger, [data-reveal]'
+    );
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof IntersectionObserver === 'undefined') {
+      targets.forEach((el) => el.classList.add('is-revealed'));
       return;
     }
 
-    // Delay slightly to ensure component has rendered to DOM
+    let observer = null;
     const rafId = requestAnimationFrame(() => {
-      const observer = new IntersectionObserver(
+      observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
@@ -31,34 +32,32 @@ export default function useScrollReveal(triggerKey) {
         },
         {
           root: null,
-          rootMargin: '0px 0px -60px 0px',
-          threshold: 0.08
+          rootMargin: '0px 0px 40px 0px',
+          threshold: 0.01
         }
       );
 
-      const targets = document.querySelectorAll(
-        '.reveal-headline, .reveal-card, .reveal-fade, .reveal-stagger, [data-reveal]'
-      );
-
-      const viewportHeight = window.innerHeight;
+      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
 
       targets.forEach((el) => {
         const rect = el.getBoundingClientRect();
-        // Immediately reveal elements already inside or above the initial viewport
-        if (rect.top < viewportHeight && rect.bottom > 0) {
+        if (rect.top < viewportHeight + 60 && rect.bottom > -60) {
           el.classList.add('is-revealed');
         } else {
           observer.observe(el);
         }
       });
-
-      return () => {
-        observer.disconnect();
-      };
     });
+
+    // Safety fallback for older mobile browsers / fast fling scrolling
+    const fallbackTimer = setTimeout(() => {
+      targets.forEach((el) => el.classList.add('is-revealed'));
+    }, 1800);
 
     return () => {
       cancelAnimationFrame(rafId);
+      clearTimeout(fallbackTimer);
+      if (observer) observer.disconnect();
     };
   }, [triggerKey]);
 }

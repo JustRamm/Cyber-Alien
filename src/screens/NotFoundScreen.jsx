@@ -21,7 +21,7 @@ export default function NotFoundScreen() {
             <span className="font-label-caps" style={{ color: 'var(--accent-coral)' }}>ANOMALY DETECTED // 404</span>
           </div>
 
-          <h1 className="font-display-xl" style={{ fontSize: '72px', lineHeight: '76px', color: '#fff', marginBottom: 'var(--space-sm)' }}>
+          <h1 className="font-display-xl" style={{ fontSize: 'clamp(40px, 11vw, 72px)', lineHeight: 1.05, color: '#fff', marginBottom: 'var(--space-sm)' }}>
             Signal Lost.
           </h1>
 

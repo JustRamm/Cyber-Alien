@@ -203,7 +203,7 @@ export default function ProposalScreen() {
           {/* =========================================================
               LEFT COLUMN: STUDIO DISPATCH & CONTACT OVERVIEW
               ========================================================= */}
-          <div className="col-span-12" style={{ gridColumn: 'span 5', display: 'flex', flexDirection: 'column', gap: 'var(--space-xl)' }}>
+          <div className="col-span-12 proposal-layout-col" style={{ gridColumn: 'span 5', display: 'flex', flexDirection: 'column', gap: 'var(--space-xl)' }}>
             
             {/* Top Status Pill */}
             <div className="badge-pill-dark" style={{ alignSelf: 'flex-start', background: '#0a0a0a' }}>
@@ -343,7 +343,7 @@ export default function ProposalScreen() {
           {/* =========================================================
               RIGHT COLUMN: THE FLOATING PROJECT INQUIRY FORM CARD
               ========================================================= */}
-          <div className="col-span-12" style={{ gridColumn: 'span 7' }}>
+          <div className="col-span-12 proposal-layout-col" style={{ gridColumn: 'span 7' }}>
             <div
               style={{
                 backgroundColor: '#ffffff',

@@ -36,14 +36,21 @@
 
 .nav-pill-wrapper {
   position: fixed;
-  top: 1.5rem;
+  top: max(1rem, env(safe-area-inset-top));
   left: 0;
   right: 0;
   z-index: 100;
   display: flex;
   justify-content: center;
-  padding: 0 var(--margin);
+  padding-left: max(var(--margin), env(safe-area-inset-left));
+  padding-right: max(var(--margin), env(safe-area-inset-right));
   pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .nav-pill-wrapper {
+    top: max(1.5rem, env(safe-area-inset-top));
+  }
 }
 
 .nav-pill {
@@ -139,12 +146,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--rounded-full);
   color: var(--text-inverse);
   background: rgba(255, 255, 255, 0.1);
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 @media (min-width: 768px) {
@@ -346,9 +354,11 @@
   border-radius: var(--rounded-md);
   padding: 0 1.25rem;
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16px; /* Prevents iOS Safari auto-zoom on input focus */
   color: var(--text-primary);
   transition: all var(--transition-fast);
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .input-pill:focus {
@@ -365,10 +375,12 @@
   border-radius: var(--rounded-md);
   padding: 1rem 1.25rem;
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16px; /* Prevents iOS Safari auto-zoom on textarea focus */
   color: var(--text-primary);
   resize: vertical;
   transition: all var(--transition-fast);
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .textarea-pill:focus {
@@ -532,11 +544,26 @@
    Film Grain & Editorial Texture (Tactile Luxury)
    ========================================================= */
 
+@media (hover: none), (pointer: coarse) {
+  .tilt-card {
+    transform: none !important;
+    transform-style: flat !important;
+    will-change: auto !important;
+  }
+
+  .tilt-sheen-overlay {
+    display: none !important;
+  }
+
+  .card-cream:hover,
+  .btn:hover {
+    transform: none;
+  }
+}
+
 .film-grain-overlay {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
   pointer-events: none;
   z-index: 99990;
   opacity: 0.025;

@@ -1022,7 +1022,7 @@ export default function HomeScreen() {
             </p>
           </div>
 
-          <div className="reveal-stagger" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--space-md)' }}>
+          <div className="reveal-stagger" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: 'var(--space-md)' }}>
             {[
               { num: '01', title: 'Kickoff Meeting', desc: 'We initiate the process with a call to understand your business goals, workflows, and outcomes. You join our WhatsApp group, complete a quick onboarding form, and we get started.' },
               { num: '02', title: 'Discovery & System Mapping', desc: 'We audit your processes, audience, and market. Based on this, we map the right architecture — whether for automation, content pipelines, web/app design, or platform builds.' },
@@ -1886,7 +1886,7 @@ export default function HomeScreen() {
             borderRadius: '20px',
             padding: '24px 32px',
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
             gap: '24px',
             alignItems: 'center'
           }}

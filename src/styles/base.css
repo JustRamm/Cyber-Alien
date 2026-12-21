@@ -11,10 +11,16 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--surface);
   color: var(--on-surface);
+  overflow-x: hidden;
+  overflow-x: clip;
   /* Hide vertical scrollbar across all browsers (laser progress at top replaces it) */
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -34,7 +40,10 @@ body {
   background-color: var(--surface);
   color: var(--text-primary);
   min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -43,6 +52,14 @@ body::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
+}
+
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
 }
 
 ::selection {
@@ -77,6 +94,11 @@ img, video {
   display: block;
 }
 
+a, button, [role="button"], .nav-link, .filter-chip {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
 button, input, textarea, select {
   font-family: inherit;
   font-size: inherit;
@@ -84,6 +106,24 @@ button, input, textarea, select {
   border: none;
   outline: none;
   background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Remove iOS Safari default rounded/inset shadows on text inputs */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="search"],
+input[type="url"],
+textarea {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Accessible keyboard focus ring without ugly mouse outlines */
+:focus-visible {
+  outline: 2px solid var(--accent-coral);
+  outline-offset: 2px;
 }
 
 /* Material Symbols alignment */

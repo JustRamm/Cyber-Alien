@@ -75,7 +75,7 @@ function MainLayout() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--surface)' }}>
+    <div className="app-shell">
       {/* Precision Kinetic Laser Cursor & Magnetic Telemetry */}
       <CustomCursor />
 

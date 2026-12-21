@@ -172,7 +172,7 @@ export default function CaseStudyScreen({ slug }) {
           {study.liveStats.map((stat, idx) => {
             const isAccent = idx === 1;
             return (
-              <div key={stat.label} className="col-span-12" style={{ gridColumn: 'span 3' }}>
+              <div key={stat.label} className="col-span-12 case-stat-col" style={{ gridColumn: 'span 3' }}>
                 <div
                   className={isAccent ? '' : 'card-cream'}
                   style={
@@ -241,19 +241,19 @@ export default function CaseStudyScreen({ slug }) {
           }}
         >
           <div className="grid-12" style={{ textAlign: 'left', rowGap: 'var(--space-md)' }}>
-            <div className="col-span-12" style={{ gridColumn: 'span 3' }}>
+            <div className="col-span-12 case-spec-col" style={{ gridColumn: 'span 3' }}>
               <span className="font-label-caps" style={{ color: 'var(--on-primary-container)' }}>Client / Partner</span>
               <p className="font-headline-sm" style={{ color: '#fff', fontSize: '16px', marginTop: '4px' }}>{study.client}</p>
             </div>
-            <div className="col-span-12" style={{ gridColumn: 'span 3' }}>
+            <div className="col-span-12 case-spec-col" style={{ gridColumn: 'span 3' }}>
               <span className="font-label-caps" style={{ color: 'var(--on-primary-container)' }}>Engineering Scope</span>
               <p className="font-headline-sm" style={{ color: '#fff', fontSize: '16px', marginTop: '4px' }}>{study.role}</p>
             </div>
-            <div className="col-span-12" style={{ gridColumn: 'span 3' }}>
+            <div className="col-span-12 case-spec-col" style={{ gridColumn: 'span 3' }}>
               <span className="font-label-caps" style={{ color: 'var(--on-primary-container)' }}>Hosting / Runtime</span>
               <p className="font-headline-sm" style={{ color: '#fff', fontSize: '16px', marginTop: '4px' }}>{study.hosting}</p>
             </div>
-            <div className="col-span-12" style={{ gridColumn: 'span 3' }}>
+            <div className="col-span-12 case-spec-col" style={{ gridColumn: 'span 3' }}>
               <span className="font-label-caps" style={{ color: 'var(--on-primary-container)' }}>Detected Stack</span>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '6px' }}>
                 {study.stack.map((tech) => (
@@ -451,6 +451,7 @@ export default function CaseStudyScreen({ slug }) {
                 {study.audit.map((row, idx) => (
                   <div
                     key={row.label}
+                    className="spec-table-row"
                     style={{
                       display: 'grid',
                       gridTemplateColumns: 'minmax(140px, 38%) 1fr',
@@ -565,12 +566,13 @@ export default function CaseStudyScreen({ slug }) {
               onClick={() => setLightboxImage(null)}
               style={{
                 position: 'absolute',
-                top: '-12px',
-                right: '-12px',
+                top: '12px',
+                right: '12px',
                 width: '40px',
                 height: '40px',
                 borderRadius: '50%',
-                background: '#0A0A0A',
+                background: 'rgba(10,10,10,0.9)',
+                zIndex: 2,
                 border: '1px solid rgba(255,255,255,0.2)',
                 color: '#fff',
                 display: 'flex',

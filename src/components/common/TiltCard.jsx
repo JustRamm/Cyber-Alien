@@ -119,6 +119,10 @@ export default function TiltCard({
     };
   }, [maxTilt, perspective, scale, glare, isDarkCard]);
 
+  const isTouchDevice =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
   return (
     <div
       ref={cardRef}
@@ -126,8 +130,7 @@ export default function TiltCard({
       onClick={onClick}
       style={{
         position: 'relative',
-        transformStyle: 'preserve-3d',
-        willChange: 'transform',
+        ...(isTouchDevice ? {} : { transformStyle: 'preserve-3d', willChange: 'transform' }),
         ...style
       }}
       {...props}

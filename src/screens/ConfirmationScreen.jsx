@@ -289,6 +289,7 @@ export default function ConfirmationScreen() {
           >
             {/* ROW 1: CAPABILITIES */}
             <div
+              className="spec-table-row"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'clamp(96px, 28%, 160px) 1fr',
@@ -330,6 +331,7 @@ export default function ConfirmationScreen() {
 
             {/* ROW 2: ESTIMATED SCOPE */}
             <div
+              className="spec-table-row"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'clamp(120px, 25%, 160px) 1fr',
@@ -369,6 +371,7 @@ export default function ConfirmationScreen() {
 
             {/* ROW 3: TARGET WINDOW */}
             <div
+              className="spec-table-row"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'clamp(120px, 25%, 160px) 1fr',
@@ -405,6 +408,7 @@ export default function ConfirmationScreen() {
 
             {/* ROW 4: BRIEF ABSTRACT */}
             <div
+              className="spec-table-row"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'clamp(120px, 25%, 160px) 1fr',
